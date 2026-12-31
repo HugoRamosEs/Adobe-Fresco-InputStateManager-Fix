@@ -33,18 +33,24 @@ public sealed class GitHubReleasesTests
     }
 
     [TestMethod]
-    public async Task Download_ExpectedHash_ReturnsContents()
+    public async Task Download_ExpectedHash_ReturnsContentsAndReportsProgress()
     {
         string hash = Convert.ToHexString(SHA256.HashData(s_archive)).ToLowerInvariant();
+        List<int> progress = [];
 
-        Assert.AreSequenceEqual(s_archive, await DownloadAsync($"{hash}  FrescoFix-1.2.0-win-x64.zip\r\n"));
+        Assert.AreSequenceEqual(s_archive, await DownloadAsync($"{hash}  FrescoFix-1.2.0-win-x64.zip\r\n", progress.Add));
+        Assert.AreEqual(100, progress[^1]);
     }
+
+    [TestMethod]
+    public async Task Download_Canceled_Throws() =>
+        _ = await Assert.ThrowsAsync<OperationCanceledException>(() => DownloadAsync("", _ => { }, new CancellationToken(canceled: true)));
 
     [TestMethod]
     [DataRow("0000  FrescoFix-1.2.0-win-x64.zip", DisplayName = "Different hash")]
     [DataRow("", DisplayName = "Empty file")]
     public async Task Download_UnexpectedHash_Throws(string published) =>
-        _ = await Assert.ThrowsExactlyAsync<InvalidDataException>(() => DownloadAsync(published));
+        _ = await Assert.ThrowsExactlyAsync<InvalidDataException>(() => DownloadAsync(published, _ => { }));
 
     private static async Task<AppUpdate?> FindNewerAsync(string latest)
     {
@@ -55,14 +61,14 @@ public sealed class GitHubReleasesTests
         return await new GitHubReleases(http).FindNewerAsync(s_current);
     }
 
-    private static async Task<byte[]> DownloadAsync(string published)
+    private static async Task<byte[]> DownloadAsync(string published, Action<int> report, CancellationToken cancellationToken = default)
     {
         using HttpClient http = new(new StubHandler(request => new HttpResponseMessage
         {
             Content = new ByteArrayContent(
                 request.RequestUri!.AbsoluteUri == $"{s_update.Archive}.sha256" ? Encoding.ASCII.GetBytes(published) : s_archive),
         }));
-        return await new GitHubReleases(http).DownloadAsync(s_update);
+        return await new GitHubReleases(http).DownloadAsync(s_update, report, cancellationToken);
     }
 
     /// <summary>

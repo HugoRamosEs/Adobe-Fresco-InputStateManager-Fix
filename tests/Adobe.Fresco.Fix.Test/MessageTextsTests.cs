@@ -31,6 +31,9 @@ public sealed class MessageTextsTests
         Assert.Contains("{latest}", texts.UpdateAvailable);
         Assert.Contains("{current}", texts.UpdateAvailable);
         Assert.Contains("{days}", texts.UpdateAvailable);
+        Assert.Contains("\n\n", texts.UpdateAvailable);
+        Assert.Contains("{latest}", texts.Updating);
+        Assert.Contains("\n\n", texts.Updating);
         Assert.Contains("{latest}", texts.UpdateInstalled);
         Assert.Contains("{latest}", texts.UpdateFailed);
         Assert.Contains("{detail}", texts.TechnicalDetail);
@@ -44,6 +47,7 @@ public sealed class MessageTextsTests
             Messages.NotAnApp(new Version(1, 9, 8)),
             Messages.NotProtected("reason"),
             Messages.UpdateAvailable(new Version(2, 0, 1), new Version(1, 9, 8), days: 7),
+            Messages.Updating(new Version(2, 0, 1)),
             Messages.UpdateInstalled(new Version(2, 0, 1)),
             Messages.UpdateFailed(new Version(2, 0, 1), "reason"),
         ];

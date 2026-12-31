@@ -31,34 +31,50 @@ internal static class Updater
         UpdateInstaller installer = new(ProductInfo.InstalledPath);
         using HttpClient http = new() { Timeout = s_requestTimeout };
         GitHubReleases releases = new(http);
-        if (await FindAcceptedUpdateAsync(releases, installer) is not { } update)
+        if (await FindAcceptedUpdateAsync(fresco, releases, installer) is not { } update)
         {
             return;
         }
 
         try
         {
-            installer.Install(await releases.DownloadAsync(update));
+            if (!await MessageDialog.RunAsync(fresco, Messages.Updating(update.Version), InstallAsync))
+            {
+                FileLog.Default.Write($"The update to {update.Version} was canceled.");
+                return;
+            }
+
             FileLog.Default.Write($"Updated from {ProductInfo.Version} to {update.Version}.");
             if (!fresco.HasExited && !FrescoApp.Restart(fresco))
             {
-                MessageDialog.ShowInformation(Messages.UpdateInstalled(update.Version));
+                MessageDialog.ShowInformation(fresco, Messages.UpdateInstalled(update.Version));
             }
         }
         catch (Exception exception) when (IsExpectedFailure(exception))
         {
             FileLog.Default.Write($"The update to {update.Version} failed. {exception.Message}");
-            MessageDialog.ShowWarning(Messages.UpdateFailed(update.Version, exception.Message));
+            MessageDialog.ShowWarning(fresco, Messages.UpdateFailed(update.Version, exception.Message));
+        }
+
+        async Task InstallAsync(Action<int> report, CancellationToken cancellationToken)
+        {
+            byte[] archive = await releases.DownloadAsync(
+                update, percent => report(percent * MessageDialog.LastPercentToCancel / 100), cancellationToken);
+            cancellationToken.ThrowIfCancellationRequested();
+            installer.Install(archive);
+            report(100);
         }
     }
 
     /// <summary>
     /// Looks for a new version and asks the user about it.
     /// </summary>
+    /// <param name="fresco">Running Fresco instance, which is blocked until the user answers.</param>
     /// <param name="releases">Source of the published versions.</param>
     /// <param name="installer">Installer of the running copy.</param>
     /// <returns>The update that the user accepted, or <see langword="null"/>.</returns>
-    private static async Task<AppUpdate?> FindAcceptedUpdateAsync(GitHubReleases releases, UpdateInstaller installer)
+    private static async Task<AppUpdate?> FindAcceptedUpdateAsync(
+        RunningProcess fresco, GitHubReleases releases, UpdateInstaller installer)
     {
         UpdateReminder reminder = new(Path.Combine(ProductInfo.DataDirectory, "update-later.txt"));
         try
@@ -70,12 +86,16 @@ internal static class Updater
                 return null;
             }
 
-            if (MessageDialog.Confirm(Messages.UpdateAvailable(update.Version, ProductInfo.Version, UpdateReminder.Days)))
+            bool? answer = MessageDialog.Ask(fresco, Messages.UpdateAvailable(update.Version, ProductInfo.Version, UpdateReminder.Days));
+            if (answer == true)
             {
                 return update;
             }
 
-            reminder.Snooze(update.Version);
+            if (answer == false)
+            {
+                reminder.Snooze(update.Version);
+            }
         }
         catch (Exception exception) when (IsExpectedFailure(exception))
         {

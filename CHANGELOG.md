@@ -2,6 +2,11 @@
 
 Each version published in [Releases](../../releases) shows its section of this file.
 
+## 1.3.0
+
+- Updates: Fresco waits until you answer Yes or No, and a progress bar shows the download and the installation.
+- Messages: they have the current Windows style and are sharp on every screen.
+
 ## 1.2.0
 
 - Languages: messages appear in the language of Windows. There are 44 languages, and the rest use English.

@@ -8,44 +8,24 @@ namespace Adobe.Fresco.Fix.Interop;
 internal static partial class User32
 {
     /// <summary>
-    /// MB_YESNO: show the Yes and No buttons.
+    /// IDOK: the user chose OK.
     /// </summary>
-    internal const uint MessageBoxYesNo = 0x0000_0004;
+    internal const int ButtonOk = 1;
 
     /// <summary>
-    /// MB_ICONWARNING: show the warning icon.
+    /// IDCANCEL: the user chose Cancel.
     /// </summary>
-    internal const uint MessageBoxWarning = 0x0000_0030;
-
-    /// <summary>
-    /// MB_ICONINFORMATION: show the information icon.
-    /// </summary>
-    internal const uint MessageBoxInformation = 0x0000_0040;
-
-    /// <summary>
-    /// MB_SETFOREGROUND | MB_SYSTEMMODAL. MB_TOPMOST is ignored while another application is opening.
-    /// </summary>
-    internal const uint MessageBoxOnTop = 0x0001_1000;
-
-    /// <summary>
-    /// MB_RTLREADING: show the message from right to left.
-    /// </summary>
-    internal const uint MessageBoxRightToLeft = 0x0010_0000;
+    internal const int ButtonCancel = 2;
 
     /// <summary>
     /// IDYES: the user chose Yes.
     /// </summary>
-    internal const int MessageBoxResultYes = 6;
+    internal const int ButtonYes = 6;
 
     /// <summary>
-    /// WH_CBT: hook called when the windows of a thread are created, activated or closed.
+    /// IDNO: the user chose No.
     /// </summary>
-    internal const int HookTypeCbt = 5;
-
-    /// <summary>
-    /// HCBT_ACTIVATE: a window is about to be activated.
-    /// </summary>
-    internal const int HookWindowActivated = 5;
+    internal const int ButtonNo = 7;
 
     /// <summary>
     /// WM_SETICON: change the icon of a window.
@@ -83,22 +63,24 @@ internal static partial class User32
     internal const nint ApplicationIcon = 32512;
 
     /// <summary>
-    /// HOOKPROC: function that Windows calls before each event of the hook.
+    /// HWND_TOPMOST: place the window on top of the rest.
     /// </summary>
-    internal delegate nint HookCallback(int code, nint wParam, nint lParam);
+    internal const nint TopMost = -1;
 
-    [LibraryImport("user32.dll", EntryPoint = "MessageBoxW", StringMarshalling = StringMarshalling.Utf16)]
-    internal static partial int MessageBox(nint owner, string text, string caption, uint type);
+    /// <summary>
+    /// SWP_NOSIZE | SWP_NOMOVE: change only the order of the window.
+    /// </summary>
+    internal const uint KeepSizeAndPosition = 0x0001 | 0x0002;
 
-    [LibraryImport("user32.dll", EntryPoint = "SetWindowsHookExW")]
-    internal static partial nint SetWindowsHookEx(int type, HookCallback callback, nint module, uint threadId);
+    /// <summary>
+    /// SC_CLOSE: close button of the title bar.
+    /// </summary>
+    internal const uint CloseCommand = 0xF060;
 
-    [LibraryImport("user32.dll")]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    internal static partial bool UnhookWindowsHookEx(nint hook);
-
-    [LibraryImport("user32.dll")]
-    internal static partial nint CallNextHookEx(nint hook, int code, nint wParam, nint lParam);
+    /// <summary>
+    /// MF_GRAYED: disable an item of a menu.
+    /// </summary>
+    internal const uint MenuItemDisabled = 0x0001;
 
     [LibraryImport("user32.dll", EntryPoint = "SendMessageW")]
     internal static partial nint SendMessage(nint window, uint message, nint wParam, nint lParam);
@@ -108,4 +90,18 @@ internal static partial class User32
 
     [LibraryImport("user32.dll", EntryPoint = "LoadImageW")]
     internal static partial nint LoadImage(nint module, nint name, uint type, int width, int height, uint options);
+
+    [LibraryImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static partial bool IsWindowVisible(nint window);
+
+    [LibraryImport("user32.dll")]
+    internal static partial nint GetSystemMenu(nint window, [MarshalAs(UnmanagedType.Bool)] bool revert);
+
+    [LibraryImport("user32.dll")]
+    internal static partial int EnableMenuItem(nint menu, uint item, uint state);
+
+    [LibraryImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static partial bool SetWindowPos(nint window, nint insertAfter, int x, int y, int width, int height, uint options);
 }

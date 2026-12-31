@@ -1,67 +1,157 @@
-using System.Runtime.InteropServices;
-using Adobe.Fresco.Fix.Localization;
-
 namespace Adobe.Fresco.Fix.Interop;
 
 /// <summary>
-/// Shows messages to the user, always on top because Fresco usually covers the screen.
+/// Messages for the user. The ones about a running application block its window until they are answered.
 /// </summary>
 internal static class MessageDialog
 {
-    private static readonly nint s_smallIcon = LoadIcon(User32.SmallIconSize);
-    private static readonly nint s_largeIcon = LoadIcon(User32.LargeIconSize);
-    private static readonly User32.HookCallback s_onWindowEvent = OnWindowEvent;
+    /// <summary>
+    /// Progress from which <see cref="RunAsync"/> does not let the user cancel.
+    /// </summary>
+    internal const int LastPercentToCancel = 90;
+
+    private const int MaxAttempts = 3;
+    private const int TicksAtTheEnd = 3;
+
+    // Task Scheduler ends FrescoFix after one hour, and that would leave the application blocked.
+    private static readonly TimeSpan s_answerTimeout = TimeSpan.FromMinutes(30);
+    private static readonly TimeSpan s_workTimeout = TimeSpan.FromMinutes(10);
+    private static readonly TimeSpan s_windowTimeout = TimeSpan.FromMinutes(1);
 
     /// <summary>
-    /// Shows a message and waits until the user closes it.
+    /// Shows a message that does not belong to any application.
     /// </summary>
     /// <param name="text">Message to show.</param>
-    internal static void ShowInformation(string text) => _ = Show(text, User32.MessageBoxInformation);
+    internal static void ShowInformation(string text) =>
+        _ = new TaskDialog(owner: 0, text, Comctl32.IconInformation, Comctl32.ButtonOk).Show();
 
     /// <summary>
-    /// Shows a warning and waits until the user closes it.
+    /// Shows a message about an application.
     /// </summary>
+    /// <param name="application">Application to block.</param>
     /// <param name="text">Message to show.</param>
-    internal static void ShowWarning(string text) => _ = Show(text, User32.MessageBoxWarning);
+    internal static void ShowInformation(RunningProcess application, string text) =>
+        _ = Show(application, text, Comctl32.IconInformation, Comctl32.ButtonOk, User32.ButtonOk);
 
     /// <summary>
-    /// Asks a question that is answered with Yes or No.
+    /// Shows a warning about an application.
     /// </summary>
+    /// <param name="application">Application to block.</param>
+    /// <param name="text">Message to show.</param>
+    internal static void ShowWarning(RunningProcess application, string text) =>
+        _ = Show(application, text, Comctl32.IconWarning, Comctl32.ButtonOk, User32.ButtonOk);
+
+    /// <summary>
+    /// Asks a question that is answered with Yes or No. Its first paragraph is the heading.
+    /// </summary>
+    /// <param name="application">Application to block.</param>
     /// <param name="text">Question to show.</param>
-    /// <returns><see langword="true"/> if the user chose Yes.</returns>
-    internal static bool Confirm(string text) =>
-        Show(text, User32.MessageBoxYesNo | User32.MessageBoxInformation) == User32.MessageBoxResultYes;
+    /// <returns>The answer, or <see langword="null"/> if there was none.</returns>
+    internal static bool? Ask(RunningProcess application, string text) =>
+        Show(application, text, Comctl32.IconInformation, Comctl32.ButtonsYesNo, User32.ButtonNo) switch
+        {
+            User32.ButtonYes => true,
+            User32.ButtonNo => false,
+            _ => null,
+        };
 
-    private static int Show(string text, uint type)
+    /// <summary>
+    /// Shows the progress of a task until it ends. The first paragraph of the text is the heading.
+    /// </summary>
+    /// <param name="application">Application to block.</param>
+    /// <param name="text">Message to show.</param>
+    /// <param name="work">Task to run. It reports its progress, from 0 to 100.</param>
+    /// <returns><see langword="false"/> if the user canceled it.</returns>
+    internal static async Task<bool> RunAsync(RunningProcess application, string text, Func<Action<int>, CancellationToken, Task> work)
     {
-        uint direction = Messages.RightToLeft ? User32.MessageBoxRightToLeft : 0;
+        using CancellationTokenSource cancellation = new(s_workTimeout);
+        int percent = 0;
+        int ticksAtTheEnd = 0;
+        bool isCanceled = false;
+        Task task = Task.Run(() => work(value => Volatile.Write(ref percent, value), cancellation.Token));
 
-        // A message box has no icon of its own, so it is set when Windows activates it.
-        nint hook = User32.SetWindowsHookEx(User32.HookTypeCbt, s_onWindowEvent, module: 0, Kernel32.GetCurrentThreadId());
+        _ = new TaskDialog(application.MainWindow, text, Comctl32.IconInformation, Comctl32.ButtonCancel)
+        {
+            HasHeading = true,
+            HasProgressBar = true,
+            Tick = (dialog, _) =>
+            {
+                int current = Volatile.Read(ref percent);
+                dialog.SetProgress(current);
+                if (!task.IsCompleted)
+                {
+                    dialog.EnableButton(User32.ButtonCancel, !isCanceled && current < LastPercentToCancel);
+                }
+                else if (!task.IsCompletedSuccessfully || ticksAtTheEnd++ == TicksAtTheEnd)
+                {
+                    // The full bar stays for a moment, so that the user sees it.
+                    dialog.EnableButton(User32.ButtonCancel, isEnabled: true);
+                    dialog.Click(User32.ButtonCancel);
+                }
+            },
+            CanClose = () =>
+            {
+                if (!task.IsCompleted)
+                {
+                    isCanceled = true;
+                    cancellation.Cancel();
+                }
+
+                return task.IsCompleted;
+            },
+        }.Show();
+
         try
         {
-            return User32.MessageBox(owner: 0, text, "FrescoFix", type | direction | User32.MessageBoxOnTop);
+            await task;
+            return true;
         }
-        finally
+        catch (OperationCanceledException) when (isCanceled)
         {
-            _ = User32.UnhookWindowsHookEx(hook);
+            return false;
         }
     }
 
-    private static nint OnWindowEvent(int code, nint window, nint details)
+    /// <summary>
+    /// Shows a dialog on the main window of an application.
+    /// </summary>
+    /// <returns>The chosen button, or zero if the application closed or nobody answered in time.</returns>
+    private static int Show(RunningProcess application, string text, nint icon, uint buttons, int lastButton)
     {
-        if (code == User32.HookWindowActivated)
+        bool isQuestion = buttons == Comctl32.ButtonsYesNo;
+        for (int attempt = 0; attempt < MaxAttempts && !application.HasExited; attempt++)
         {
-            _ = User32.SendMessage(window, User32.SetIconMessage, User32.SmallIconType, s_smallIcon);
-            _ = User32.SendMessage(window, User32.SetIconMessage, User32.LargeIconType, s_largeIcon);
+            nint window = application.WaitForMainWindow(s_windowTimeout);
+            bool isExpired = false;
+            bool isWindowLost = false;
+            int button = new TaskDialog(window, text, icon, buttons)
+            {
+                HasHeading = isQuestion,
+                NeedsAnswer = isQuestion,
+                Tick = (dialog, elapsed) =>
+                {
+                    isExpired = elapsed > s_answerTimeout;
+                    isWindowLost = application.HasExited || (window != 0 && !User32.IsWindowVisible(window));
+                    if (isExpired || isWindowLost)
+                    {
+                        dialog.Click(lastButton);
+                    }
+                },
+            }.Show();
+
+            if (isExpired)
+            {
+                return 0;
+            }
+
+            if (button != 0 && !isWindowLost)
+            {
+                return button;
+            }
+
+            // The window was temporary, such as a splash screen. Ask again on the next one.
         }
 
-        return User32.CallNextHookEx(hook: 0, code, window, details);
-    }
-
-    private static nint LoadIcon(int sizeMetric)
-    {
-        int size = User32.GetSystemMetrics(sizeMetric);
-        return User32.LoadImage(NativeLibrary.GetMainProgramHandle(), User32.ApplicationIcon, User32.ImageTypeIcon, size, size, options: 0);
+        return 0;
     }
 }

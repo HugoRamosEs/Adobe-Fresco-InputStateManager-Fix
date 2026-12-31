@@ -12,6 +12,8 @@ internal sealed class RunningProcess : IDisposable
     private const int MaxProcessCount = 4096;
     private const int MaxApplicationIdLength = 130;
 
+    private static readonly TimeSpan s_windowInterval = TimeSpan.FromSeconds(1);
+
     private readonly SafeProcessHandle _handle;
 
     private RunningProcess(int id, SafeProcessHandle handle)
@@ -43,6 +45,26 @@ internal sealed class RunningProcess : IDisposable
             return Kernel32.GetApplicationUserModelId(_handle, ref length, id) == Kernel32.ErrorSuccess
                 ? new string(id[..((int)length - 1)])
                 : null;
+        }
+    }
+
+    /// <summary>
+    /// Gets the main window, or zero if there is none or it does not respond.
+    /// </summary>
+    internal nint MainWindow
+    {
+        get
+        {
+            try
+            {
+                using Process process = Process.GetProcessById(Id);
+                return process.MainWindowHandle != 0 && process.Responding ? process.MainWindowHandle : 0;
+            }
+            catch (Exception exception) when (exception is ArgumentException or InvalidOperationException)
+            {
+                // The process has just exited.
+                return 0;
+            }
         }
     }
 
@@ -90,6 +112,30 @@ internal sealed class RunningProcess : IDisposable
         }
 
         return processes;
+    }
+
+    /// <summary>
+    /// Waits until the main window is open and responds. It must be the same one twice in a row.
+    /// </summary>
+    /// <param name="timeout">Longest time to wait.</param>
+    /// <returns>The handle of the window, or zero if there is none.</returns>
+    internal nint WaitForMainWindow(TimeSpan timeout)
+    {
+        long start = Stopwatch.GetTimestamp();
+        nint previous = 0;
+        while (!HasExited && Stopwatch.GetElapsedTime(start) < timeout)
+        {
+            nint window = MainWindow;
+            if (window != 0 && window == previous)
+            {
+                return window;
+            }
+
+            previous = window;
+            Thread.Sleep(s_windowInterval);
+        }
+
+        return 0;
     }
 
     /// <summary>

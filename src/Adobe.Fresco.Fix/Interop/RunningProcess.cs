@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Microsoft.Win32.SafeHandles;
 
 namespace Adobe.Fresco.Fix.Interop;
@@ -9,6 +10,7 @@ internal sealed class RunningProcess : IDisposable
 {
     private const int MaxPathLength = 1024;
     private const int MaxProcessCount = 4096;
+    private const int MaxApplicationIdLength = 130;
 
     private readonly SafeProcessHandle _handle;
 
@@ -26,7 +28,23 @@ internal sealed class RunningProcess : IDisposable
     /// <summary>
     /// Gets a value indicating whether the process has exited.
     /// </summary>
-    internal bool HasExited => Kernel32.WaitForSingleObject(_handle, milliseconds: 0) == Kernel32.WaitObject0;
+    internal bool HasExited => WaitForExit(TimeSpan.Zero);
+
+    /// <summary>
+    /// Gets the identifier that opens the packaged application, or <see langword="null"/> if it is not packaged.
+    /// </summary>
+    internal string? ApplicationId
+    {
+        get
+        {
+            // The returned length includes the null terminator.
+            Span<char> id = stackalloc char[MaxApplicationIdLength];
+            uint length = MaxApplicationIdLength;
+            return Kernel32.GetApplicationUserModelId(_handle, ref length, id) == Kernel32.ErrorSuccess
+                ? new string(id[..((int)length - 1)])
+                : null;
+        }
+    }
 
     /// <summary>
     /// Opens a process if it runs the given executable.
@@ -73,6 +91,23 @@ internal sealed class RunningProcess : IDisposable
 
         return processes;
     }
+
+    /// <summary>
+    /// Asks the main window to close. The application can still ask the user to save.
+    /// </summary>
+    internal void RequestClose()
+    {
+        using Process process = Process.GetProcessById(Id);
+        _ = process.CloseMainWindow();
+    }
+
+    /// <summary>
+    /// Waits until the process exits.
+    /// </summary>
+    /// <param name="timeout">Longest time to wait.</param>
+    /// <returns><see langword="true"/> if the process has exited.</returns>
+    internal bool WaitForExit(TimeSpan timeout) =>
+        Kernel32.WaitForSingleObject(_handle, (uint)timeout.TotalMilliseconds) == Kernel32.WaitObject0;
 
     /// <inheritdoc/>
     public void Dispose() => _handle.Dispose();

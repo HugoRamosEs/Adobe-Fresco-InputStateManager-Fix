@@ -19,6 +19,14 @@ public sealed class RunningProcessTests
     }
 
     [TestMethod]
+    public void ApplicationId_NotPackaged_ReturnsNull()
+    {
+        using RunningProcess? process = RunningProcess.TryOpen(Environment.ProcessId, s_currentExecutable);
+
+        Assert.IsNull(process!.ApplicationId);
+    }
+
+    [TestMethod]
     public void TryOpen_DifferentExecutable_ReturnsNull() =>
         Assert.IsNull(RunningProcess.TryOpen(Environment.ProcessId, "Fresco.exe"));
 

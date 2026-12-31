@@ -11,7 +11,7 @@ namespace Adobe.Fresco.Fix.Test;
 internal static class InputModuleFixture
 {
     /// <summary>
-    /// SDK version bundled with Fresco 5.5.5 (module 10.0.22624.1040).
+    /// SDK version bundled with Fresco 5.5.5 and 5.7.1 (module 10.0.22624.1040).
     /// </summary>
     internal const string FrescoSdkVersion = "1.4.230913002";
 

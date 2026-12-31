@@ -9,7 +9,7 @@
     <Description>Stops Adobe Fresco from crashing when a pen and fingers touch the screen together.</Description>
   </PropertyGroup>
 
-  <!-- Native AOT: one small executable, no .NET runtime required, minimal idle footprint. -->
+  <!-- Native AOT: one small executable that starts at once and does not need the .NET runtime. -->
   <PropertyGroup>
     <PublishAot>true</PublishAot>
     <OptimizationPreference>Size</OptimizationPreference>
@@ -17,11 +17,6 @@
     <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
     <ControlFlowGuard>Guard</ControlFlowGuard>
   </PropertyGroup>
-
-  <!-- A 32 MB heap limit makes the garbage collector reserve less memory for itself. -->
-  <ItemGroup>
-    <RuntimeHostConfigurationOption Include="System.GC.HeapHardLimit" Value="33554432" />
-  </ItemGroup>
 
   <ItemGroup>
     <InternalsVisibleTo Include="Adobe.Fresco.Fix.Test" />

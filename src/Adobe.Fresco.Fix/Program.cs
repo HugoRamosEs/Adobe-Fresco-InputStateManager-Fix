@@ -6,9 +6,9 @@ using Adobe.Fresco.Fix.Commands;
 
 return args switch
 {
-    [] => MonitorCommand.Run(),
+    [] => InfoCommand.Run(),
     [ProtectCommand.Option, string id] when int.TryParse(id, NumberStyles.None, CultureInfo.InvariantCulture, out int processId) =>
-        ProtectCommand.Run(processId),
-    ["--status"] => StatusCommand.Run(),
+        await ProtectCommand.RunAsync(processId),
+    [StatusCommand.Option] => StatusCommand.Run(),
     _ => HelpCommand.Run(),
 };

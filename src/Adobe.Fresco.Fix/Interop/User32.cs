@@ -32,6 +32,75 @@ internal static partial class User32
     /// </summary>
     internal const int MessageBoxResultYes = 6;
 
+    /// <summary>
+    /// WH_CBT: hook called when the windows of a thread are created, activated or closed.
+    /// </summary>
+    internal const int HookTypeCbt = 5;
+
+    /// <summary>
+    /// HCBT_ACTIVATE: a window is about to be activated.
+    /// </summary>
+    internal const int HookWindowActivated = 5;
+
+    /// <summary>
+    /// WM_SETICON: change the icon of a window.
+    /// </summary>
+    internal const uint SetIconMessage = 0x0080;
+
+    /// <summary>
+    /// ICON_SMALL: icon of the title bar.
+    /// </summary>
+    internal const nint SmallIconType = 0;
+
+    /// <summary>
+    /// ICON_BIG: icon of the taskbar and Alt+Tab.
+    /// </summary>
+    internal const nint LargeIconType = 1;
+
+    /// <summary>
+    /// SM_CXSMICON: size of the small icons.
+    /// </summary>
+    internal const int SmallIconSize = 49;
+
+    /// <summary>
+    /// SM_CXICON: size of the large icons.
+    /// </summary>
+    internal const int LargeIconSize = 11;
+
+    /// <summary>
+    /// IMAGE_ICON: the image to load is an icon.
+    /// </summary>
+    internal const uint ImageTypeIcon = 1;
+
+    /// <summary>
+    /// Resource id that the compiler gives to the icon of the executable.
+    /// </summary>
+    internal const nint ApplicationIcon = 32512;
+
+    /// <summary>
+    /// HOOKPROC: function that Windows calls before each event of the hook.
+    /// </summary>
+    internal delegate nint HookCallback(int code, nint wParam, nint lParam);
+
     [LibraryImport("user32.dll", EntryPoint = "MessageBoxW", StringMarshalling = StringMarshalling.Utf16)]
     internal static partial int MessageBox(nint owner, string text, string caption, uint type);
+
+    [LibraryImport("user32.dll", EntryPoint = "SetWindowsHookExW")]
+    internal static partial nint SetWindowsHookEx(int type, HookCallback callback, nint module, uint threadId);
+
+    [LibraryImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static partial bool UnhookWindowsHookEx(nint hook);
+
+    [LibraryImport("user32.dll")]
+    internal static partial nint CallNextHookEx(nint hook, int code, nint wParam, nint lParam);
+
+    [LibraryImport("user32.dll", EntryPoint = "SendMessageW")]
+    internal static partial nint SendMessage(nint window, uint message, nint wParam, nint lParam);
+
+    [LibraryImport("user32.dll")]
+    internal static partial int GetSystemMetrics(int metric);
+
+    [LibraryImport("user32.dll", EntryPoint = "LoadImageW")]
+    internal static partial nint LoadImage(nint module, nint name, uint type, int width, int height, uint options);
 }

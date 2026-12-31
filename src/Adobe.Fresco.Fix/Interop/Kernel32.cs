@@ -55,6 +55,9 @@ internal static partial class Kernel32
     [LibraryImport(Library)]
     internal static partial uint WaitForSingleObject(SafeProcessHandle handle, uint milliseconds);
 
+    [LibraryImport(Library)]
+    internal static partial uint GetCurrentThreadId();
+
     [LibraryImport(Library, EntryPoint = "QueryFullProcessImageNameW", StringMarshalling = StringMarshalling.Utf16, SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
     internal static partial bool QueryFullProcessImageName(

@@ -43,8 +43,8 @@ Fresco can also open a helper process that ends at once. Task Scheduler then sho
 
 ## Updates
 
-1. FrescoFix asks the GitHub API for the latest release of this repository. If it is newer, it asks the user. After a No, it does not ask about that version again for 7 days.
-2. It downloads the archive and compares its SHA-256 hash with the one that GitHub publishes.
+1. FrescoFix opens the address of the latest release of this repository, which redirects to its version. It does not use the GitHub API, because its limit of requests is shared by everyone on the same internet connection. If the version is newer, it asks the user. After a No, it does not ask about that version again for 7 days.
+2. It downloads the archive and compares its SHA-256 hash with the `.sha256` file of the same release.
 3. It runs the new executable once with `--status`, in case antivirus or Smart App Control blocks it.
 4. It replaces the installed executable. If any step fails, the current version stays in place.
 5. It closes Fresco as its close button does, so that Fresco can save, and opens it again. The new version applies the fix.

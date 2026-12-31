@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Builds the native executable and the release archive.
+    Builds the native executable, the release archive and the file with its hash.
 
 .DESCRIPTION
     Requires the .NET 10 SDK and the "Desktop development with C++" workload of Visual Studio or Build Tools.
@@ -52,4 +52,7 @@ Copy-Item (Join-Path $root 'LICENSE') (Join-Path $packageDirectory 'LICENSE.txt'
 
 $archive = Join-Path $root "artifacts\FrescoFix-$Version-win-x64.zip"
 Compress-Archive -Path (Join-Path $packageDirectory '*') -DestinationPath $archive -Force
+
+# FrescoFix checks its updates with this file.
+"$((Get-FileHash $archive -Algorithm SHA256).Hash)  $(Split-Path $archive -Leaf)" | Set-Content "$archive.sha256" -Encoding ascii
 Get-Item $archive

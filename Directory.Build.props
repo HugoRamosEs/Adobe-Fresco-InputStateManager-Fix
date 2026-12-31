@@ -15,7 +15,7 @@
   </PropertyGroup>
 
   <PropertyGroup Label="Product">
-    <Version>1.1.2</Version>
+    <Version>1.2.0</Version>
     <Product>FrescoFix</Product>
     <Authors>Hugo Ramos Montesinos</Authors>
     <Copyright>Copyright (c) 2026 Hugo Ramos Montesinos</Copyright>

@@ -2,6 +2,12 @@
 
 Each version published in [Releases](../../releases) shows its section of this file.
 
+## 1.2.0
+
+- Languages: messages appear in the language of Windows. There are 44 languages, and the rest use English.
+- Messages: text and icons are sharp on screens with scaling.
+- Compatibility: the updates are now tested in Fresco 5.7.1.
+
 ## 1.1.2
 
 - Updates: FrescoFix finds new versions even if other people on the same internet connection use GitHub a lot.

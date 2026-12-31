@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using Adobe.Fresco.Fix.Diagnostics;
 using Adobe.Fresco.Fix.Interop;
+using Adobe.Fresco.Fix.Localization;
 using Adobe.Fresco.Fix.Patching;
 using Adobe.Fresco.Fix.Updates;
 
@@ -69,7 +70,7 @@ internal static class ProtectCommand
         catch (Exception exception) when (InputModulePatcher.IsExpectedFailure(exception))
         {
             FileLog.Default.Write($"PID {process.Id}: NOT PROTECTED. {exception.Message}");
-            MessageDialog.ShowWarning($"Fresco is running without the crash fix.\n\n{exception.Message}");
+            MessageDialog.ShowWarning(Messages.NotProtected(exception.Message));
             return ExitCode.NotProtected;
         }
     }

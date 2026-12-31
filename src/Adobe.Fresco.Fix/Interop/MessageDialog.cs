@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using Adobe.Fresco.Fix.Localization;
 
 namespace Adobe.Fresco.Fix.Interop;
 
@@ -33,11 +34,13 @@ internal static class MessageDialog
 
     private static int Show(string text, uint type)
     {
+        uint direction = Messages.RightToLeft ? User32.MessageBoxRightToLeft : 0;
+
         // A message box has no icon of its own, so it is set when Windows activates it.
         nint hook = User32.SetWindowsHookEx(User32.HookTypeCbt, s_onWindowEvent, module: 0, Kernel32.GetCurrentThreadId());
         try
         {
-            return User32.MessageBox(owner: 0, text, "FrescoFix", type | User32.MessageBoxOnTop);
+            return User32.MessageBox(owner: 0, text, "FrescoFix", type | direction | User32.MessageBoxOnTop);
         }
         finally
         {

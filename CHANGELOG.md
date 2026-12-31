@@ -5,6 +5,7 @@ Each version published in [Releases](../../releases) shows its section of this f
 ## 1.1.1
 
 - Log: each line shows the version of FrescoFix that wrote it.
+- Compatibility: the automatic start is now tested in Fresco 5.7.1.
 
 ## 1.1.0
 

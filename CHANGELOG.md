@@ -2,6 +2,11 @@
 
 Each version published in [Releases](../../releases) shows its section of this file.
 
+## 1.1.1
+
+- Log: each line shows the version of FrescoFix that wrote it.
+- Compatibility: the automatic start is now tested in Fresco 5.7.1.
+
 ## 1.1.0
 
 - Background: nothing runs while Fresco is closed. Windows starts FrescoFix when Fresco opens, and it closes after applying the fix.

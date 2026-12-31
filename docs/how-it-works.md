@@ -39,6 +39,8 @@ Position, pressure and tilt come from a different call, so strokes are not affec
 
 Nothing runs while Fresco is closed. Opening `FrescoFix.exe` by hand only shows a notice.
 
+Fresco can also open a helper process that ends at once. Task Scheduler then shows the result `0x2`, which only means that there was nothing to protect.
+
 ## Updates
 
 1. FrescoFix asks the GitHub API for the latest release of this repository. If it is newer, it asks the user. After a No, it does not ask about that version again for 7 days.
@@ -66,6 +68,7 @@ Nothing runs while Fresco is closed. Opening `FrescoFix.exe` by hand only shows 
   | Simulated input, up to 100 strokes and 100 gestures, two sessions each | Closed in both sessions | Completed both sessions |
 
   A memory dump of another simulated crash placed it at `Microsoft.InputStateManager.dll+0xA00D`, the same offset.
-- The start by scheduled task and the updates of version 1.1.0 were tested with Paint, which is also a packaged app.
+- FrescoFix 1.1.0 was tested in Fresco 5.7.1 on the same laptop. Windows started it when Fresco opened, it applied the fix and closed. Fresco stayed open during 60 strokes and 60 touch gestures at the same time.
+- The updates were tested with Paint, which is also a packaged app.
 
 These tests do not measure long-term stability or pen accuracy.

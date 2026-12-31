@@ -21,7 +21,7 @@ internal sealed class FileLog(string path)
     internal string Path { get; } = path;
 
     /// <summary>
-    /// Appends a timestamped line. Logging failures never affect the caller.
+    /// Appends a line with the time and the version of FrescoFix. Logging failures never affect the caller.
     /// </summary>
     /// <param name="message">Text to record.</param>
     internal void Write(string message)
@@ -36,7 +36,7 @@ internal sealed class FileLog(string path)
                 file.Delete();
             }
 
-            File.AppendAllText(Path, $"{timestamp} {message}{Environment.NewLine}");
+            File.AppendAllText(Path, $"{timestamp} [{ProductInfo.Version}] {message}{Environment.NewLine}");
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {

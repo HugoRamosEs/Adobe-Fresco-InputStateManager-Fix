@@ -1,0 +1,37 @@
+name: Problem or test result
+description: Fresco still crashes, FrescoFix does not work, or you want to share a result.
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Include the steps, and whether you were using a pen, touch or both.
+    validations:
+      required: true
+  - type: input
+    id: fresco
+    attributes:
+      label: Fresco version
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Windows version and device
+      placeholder: Windows 11 25H2, Surface Pro 9
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: FrescoFix log
+      description: Contents of %LOCALAPPDATA%\FrescoFix\FrescoFix.log
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: event
+    attributes:
+      label: Event Viewer entry
+      description: Windows Logs > Application, source "Application Error". Remove personal data.
+      render: text

@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Adobe.Fresco.Fix/Adobe.Fresco.Fix.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Adobe.Fresco.TestTarget/Adobe.Fresco.TestTarget.csproj" />
+    <Project Path="tests/Adobe.Fresco.Fix.Test/Adobe.Fresco.Fix.Test.csproj" />
+  </Folder>
+</Solution>

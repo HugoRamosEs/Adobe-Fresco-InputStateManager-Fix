@@ -1,0 +1,21 @@
+# Build output
+artifacts/
+[Bb]in/
+[Oo]bj/
+TestResults/
+
+# Logs and crash dumps
+*.binlog
+*.dmp
+*.log
+
+# IDEs
+.idea/
+.vs/
+.vscode/*
+!.vscode/extensions.json
+*.user
+
+# Windows
+Thumbs.db
+desktop.ini

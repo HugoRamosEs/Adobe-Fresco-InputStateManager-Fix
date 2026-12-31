@@ -25,10 +25,17 @@ The first run downloads about 160 MB of official SDK packages from NuGet.
 | `src/Adobe.Fresco.Fix/Commands` | Command-line entry points |
 | `src/Adobe.Fresco.Fix/Patching` | Locates and disables the fatal checks |
 | `src/Adobe.Fresco.Fix/Updates` | Looks for new versions and installs them |
+| `src/Adobe.Fresco.Fix/Localization` | Messages in every language |
 | `src/Adobe.Fresco.Fix/Interop` | Windows API declarations and wrappers |
 | `src/Adobe.Fresco.Fix/Diagnostics` | Log and version information |
 | `tests` | Automated tests and the process they patch |
 | `scripts` | Publish, install and uninstall |
+
+## Translations
+
+All the messages are in [messages.json](src/Adobe.Fresco.Fix/Localization/messages.json). To correct a language, edit its texts. To add one, copy the `en` block and use the Windows language name, such as `sw` or `pt-PT`. Keep the words in braces, such as `{latest}`, and the name of the No button as Windows shows it.
+
+Corrections from native speakers are very welcome.
 
 ## Send a change
 

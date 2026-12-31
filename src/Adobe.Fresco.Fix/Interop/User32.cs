@@ -28,6 +28,11 @@ internal static partial class User32
     internal const uint MessageBoxOnTop = 0x0001_1000;
 
     /// <summary>
+    /// MB_RTLREADING: show the message from right to left.
+    /// </summary>
+    internal const uint MessageBoxRightToLeft = 0x0010_0000;
+
+    /// <summary>
     /// IDYES: the user chose Yes.
     /// </summary>
     internal const int MessageBoxResultYes = 6;

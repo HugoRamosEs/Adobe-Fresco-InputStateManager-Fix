@@ -1,0 +1,374 @@
+{
+  "en": {
+    "notAnApp": "FrescoFix {current} is not an app that you open. Once installed, it starts by itself when Fresco opens, applies the fix and closes.\n\nIf you have not installed it yet, double-click Install.cmd.",
+    "notProtected": "Fresco is running without the crash fix.",
+    "updateAvailable": "FrescoFix {latest} is available. You have {current}.\n\nDo you want to update now? Fresco will close and open again, so save your work first.\n\nIf you choose \"No\", you will be asked again in {days} days.",
+    "updateInstalled": "FrescoFix {latest} is installed. Close Fresco and open it again to use it.",
+    "updateFailed": "FrescoFix could not be updated to {latest}.",
+    "technicalDetail": "Technical detail: {detail}"
+  },
+  "ar": {
+    "notAnApp": "لا يحتاج FrescoFix {current} إلى أن تفتحه بنفسك. بعد تثبيته، يبدأ تلقائيًا عند فتح Fresco ويطبّق الإصلاح ثم يُغلق.\n\nإذا لم تثبّته بعد، فانقر نقرًا مزدوجًا فوق Install.cmd.",
+    "notProtected": "يعمل Fresco من دون إصلاح الإغلاق المفاجئ.",
+    "updateAvailable": "يتوفر FrescoFix {latest}. الإصدار المثبّت لديك هو {current}.\n\nهل تريد التحديث الآن؟ سيُغلق Fresco ثم يُفتح من جديد، لذا احفظ عملك أولًا.\n\nإذا اخترت \"لا\"، فسيُطرح عليك السؤال مجددًا بعد {days} أيام.",
+    "updateInstalled": "تم تثبيت FrescoFix {latest}. أغلق Fresco ثم افتحه من جديد لاستخدامه.",
+    "updateFailed": "تعذّر تحديث FrescoFix إلى الإصدار {latest}.",
+    "technicalDetail": "التفاصيل التقنية: {detail}",
+    "rightToLeft": true
+  },
+  "bg": {
+    "notAnApp": "FrescoFix {current} не е приложение, което трябва да отваряте. След инсталирането се стартира само, когато се отвори Fresco, прилага корекцията и се затваря.\n\nАко още не сте го инсталирали, щракнете двукратно върху Install.cmd.",
+    "notProtected": "Fresco работи без корекцията за неочакваното затваряне.",
+    "updateAvailable": "Налична е версия {latest} на FrescoFix. Вие имате {current}.\n\nИскате ли да актуализирате сега? Fresco ще се затвори и ще се отвори отново, затова първо запазете работата си.\n\nАко изберете \"Не\", ще бъдете попитани отново след {days} дни.",
+    "updateInstalled": "FrescoFix {latest} е инсталиран. Затворете Fresco и го отворете отново, за да го използвате.",
+    "updateFailed": "FrescoFix не можа да бъде актуализиран до версия {latest}.",
+    "technicalDetail": "Технически подробности: {detail}"
+  },
+  "bn": {
+    "notAnApp": "FrescoFix {current} এমন কোনো অ্যাপ নয় যা আপনাকে খুলতে হবে। ইনস্টল করার পরে, Fresco খুললে এটি নিজে থেকেই চালু হয়, সমাধানটি প্রয়োগ করে এবং বন্ধ হয়ে যায়।\n\nআপনি এখনও এটি ইনস্টল না করে থাকলে, Install.cmd-এ ডাবল-ক্লিক করুন।",
+    "notProtected": "Fresco ক্র্যাশের সমাধান ছাড়াই চলছে।",
+    "updateAvailable": "FrescoFix {latest} উপলব্ধ। আপনার কাছে {current} আছে।\n\nআপনি কি এখনই আপডেট করতে চান? Fresco বন্ধ হয়ে আবার খুলবে, তাই আগে আপনার কাজ সংরক্ষণ করুন।\n\nআপনি \"না\" বেছে নিলে, {days} দিন পরে আপনাকে আবার জিজ্ঞাসা করা হবে।",
+    "updateInstalled": "FrescoFix {latest} ইনস্টল হয়েছে। এটি ব্যবহার করতে Fresco বন্ধ করে আবার খুলুন।",
+    "updateFailed": "FrescoFix-কে {latest} সংস্করণে আপডেট করা যায়নি।",
+    "technicalDetail": "প্রযুক্তিগত বিবরণ: {detail}"
+  },
+  "ca": {
+    "notAnApp": "FrescoFix {current} no és una aplicació que hagis d'obrir. Un cop instal·lat, s'inicia sol quan s'obre el Fresco, aplica la correcció i es tanca.\n\nSi encara no l'has instal·lat, fes doble clic a Install.cmd.",
+    "notProtected": "El Fresco s'està executant sense la correcció dels tancaments inesperats.",
+    "updateAvailable": "FrescoFix {latest} està disponible. Tens la versió {current}.\n\nVols actualitzar ara? El Fresco es tancarà i es tornarà a obrir, així que desa abans la feina.\n\nSi tries \"No\", se't tornarà a preguntar d'aquí a {days} dies.",
+    "updateInstalled": "FrescoFix {latest} està instal·lat. Tanca el Fresco i torna'l a obrir per utilitzar-lo.",
+    "updateFailed": "No s'ha pogut actualitzar el FrescoFix a la versió {latest}.",
+    "technicalDetail": "Detall tècnic: {detail}"
+  },
+  "cs": {
+    "notAnApp": "FrescoFix {current} není aplikace, kterou byste museli otevírat. Po instalaci se sám spustí při otevření aplikace Fresco, použije opravu a ukončí se.\n\nPokud jste ho ještě nenainstalovali, dvakrát klikněte na Install.cmd.",
+    "notProtected": "Fresco běží bez opravy pádů.",
+    "updateAvailable": "Je k dispozici FrescoFix {latest}. Máte verzi {current}.\n\nChcete ho nyní aktualizovat? Fresco se zavře a znovu otevře, proto si nejdřív uložte práci.\n\nPokud zvolíte \"Ne\", budete znovu dotázáni za {days} dní.",
+    "updateInstalled": "FrescoFix {latest} je nainstalovaný. Chcete-li ho použít, zavřete Fresco a znovu ho otevřete.",
+    "updateFailed": "FrescoFix se nepodařilo aktualizovat na verzi {latest}.",
+    "technicalDetail": "Technické podrobnosti: {detail}"
+  },
+  "da": {
+    "notAnApp": "FrescoFix {current} er ikke en app, du skal åbne. Når den er installeret, starter den af sig selv, når Fresco åbnes, anvender rettelsen og lukker.\n\nHvis du ikke har installeret den endnu, skal du dobbeltklikke på Install.cmd.",
+    "notProtected": "Fresco kører uden rettelsen mod nedbrud.",
+    "updateAvailable": "FrescoFix {latest} er tilgængelig. Du har {current}.\n\nVil du opdatere nu? Fresco lukkes og åbnes igen, så gem dit arbejde først.\n\nHvis du vælger \"Nej\", bliver du spurgt igen om {days} dage.",
+    "updateInstalled": "FrescoFix {latest} er installeret. Luk Fresco, og åbn det igen for at bruge den.",
+    "updateFailed": "FrescoFix kunne ikke opdateres til {latest}.",
+    "technicalDetail": "Tekniske detaljer: {detail}"
+  },
+  "de": {
+    "notAnApp": "FrescoFix {current} ist keine App, die Sie öffnen müssen. Nach der Installation startet es automatisch, wenn Fresco geöffnet wird, wendet die Korrektur an und wird beendet.\n\nWenn Sie es noch nicht installiert haben, doppelklicken Sie auf Install.cmd.",
+    "notProtected": "Fresco läuft ohne die Korrektur für die Abstürze.",
+    "updateAvailable": "FrescoFix {latest} ist verfügbar. Installiert ist {current}.\n\nMöchten Sie jetzt aktualisieren? Fresco wird geschlossen und wieder geöffnet. Speichern Sie daher zuerst Ihre Arbeit.\n\nWenn Sie \"Nein\" wählen, werden Sie in {days} Tagen erneut gefragt.",
+    "updateInstalled": "FrescoFix {latest} ist installiert. Schließen Sie Fresco und öffnen Sie es erneut, um die neue Version zu verwenden.",
+    "updateFailed": "FrescoFix konnte nicht auf Version {latest} aktualisiert werden.",
+    "technicalDetail": "Technische Details: {detail}"
+  },
+  "el": {
+    "notAnApp": "Το FrescoFix {current} δεν είναι εφαρμογή που χρειάζεται να ανοίξετε. Μετά την εγκατάσταση, ξεκινά μόνο του όταν ανοίγει το Fresco, εφαρμόζει τη διόρθωση και κλείνει.\n\nΑν δεν το έχετε εγκαταστήσει ακόμη, κάντε διπλό κλικ στο Install.cmd.",
+    "notProtected": "Το Fresco εκτελείται χωρίς τη διόρθωση για τα απρόσμενα κλεισίματα.",
+    "updateAvailable": "Το FrescoFix {latest} είναι διαθέσιμο. Έχετε την έκδοση {current}.\n\nΘέλετε να γίνει ενημέρωση τώρα; Το Fresco θα κλείσει και θα ανοίξει ξανά, γι' αυτό αποθηκεύστε πρώτα την εργασία σας.\n\nΑν επιλέξετε \"Όχι\", θα ερωτηθείτε ξανά σε {days} ημέρες.",
+    "updateInstalled": "Το FrescoFix {latest} εγκαταστάθηκε. Κλείστε το Fresco και ανοίξτε το ξανά για να το χρησιμοποιήσετε.",
+    "updateFailed": "Δεν ήταν δυνατή η ενημέρωση του FrescoFix στην έκδοση {latest}.",
+    "technicalDetail": "Τεχνικές λεπτομέρειες: {detail}"
+  },
+  "es": {
+    "notAnApp": "FrescoFix {current} no es una aplicación que tengas que abrir. Una vez instalado, se inicia solo cuando se abre Fresco, aplica la corrección y se cierra.\n\nSi aún no lo has instalado, haz doble clic en Install.cmd.",
+    "notProtected": "Fresco se está ejecutando sin la corrección de los cierres inesperados.",
+    "updateAvailable": "FrescoFix {latest} está disponible. Tienes la versión {current}.\n\n¿Quieres actualizar ahora? Fresco se cerrará y se volverá a abrir, así que guarda antes tu trabajo.\n\nSi eliges \"No\", se te volverá a preguntar dentro de {days} días.",
+    "updateInstalled": "FrescoFix {latest} está instalado. Cierra Fresco y vuelve a abrirlo para usarlo.",
+    "updateFailed": "No se ha podido actualizar FrescoFix a la versión {latest}.",
+    "technicalDetail": "Detalle técnico: {detail}"
+  },
+  "et": {
+    "notAnApp": "FrescoFix {current} ei ole rakendus, mida peaksite ise avama. Pärast installimist käivitub see ise, kui Fresco avatakse, rakendab paranduse ja sulgub.\n\nKui te pole seda veel installinud, topeltklõpsake failil Install.cmd.",
+    "notProtected": "Fresco töötab ilma krahhide paranduseta.",
+    "updateAvailable": "FrescoFix {latest} on saadaval. Teil on {current}.\n\nKas soovite kohe värskendada? Fresco suletakse ja avatakse uuesti, seega salvestage enne oma töö.\n\nKui valite \"Ei\", küsitakse teilt uuesti {days} päeva pärast.",
+    "updateInstalled": "FrescoFix {latest} on installitud. Selle kasutamiseks sulgege Fresco ja avage see uuesti.",
+    "updateFailed": "FrescoFixi ei saanud värskendada versioonile {latest}.",
+    "technicalDetail": "Tehniline teave: {detail}"
+  },
+  "eu": {
+    "notAnApp": "FrescoFix {current} ez da zuk ireki beharreko aplikazio bat. Instalatu ondoren, bere kabuz abiarazten da Fresco irekitzean, konponketa aplikatzen du eta itxi egiten da.\n\nOraindik instalatu ez baduzu, egin klik bikoitza Install.cmd fitxategian.",
+    "notProtected": "Fresco ustekabeko itxieren konponketarik gabe ari da exekutatzen.",
+    "updateAvailable": "FrescoFix {latest} erabilgarri dago. Zure bertsioa {current} da.\n\nOrain eguneratu nahi duzu? Fresco itxi eta berriro irekiko da; beraz, gorde lehenbizi zure lana.\n\n\"Ez\" aukeratzen baduzu, {days} egun barru galdetuko zaizu berriro.",
+    "updateInstalled": "FrescoFix {latest} instalatuta dago. Itxi Fresco eta ireki berriro erabiltzeko.",
+    "updateFailed": "Ezin izan da FrescoFix {latest} bertsiora eguneratu.",
+    "technicalDetail": "Xehetasun teknikoa: {detail}"
+  },
+  "fa": {
+    "notAnApp": "FrescoFix {current} برنامه‌ای نیست که لازم باشد آن را باز کنید. پس از نصب، با باز شدن Fresco خودبه‌خود اجرا می‌شود، اصلاح را اعمال می‌کند و بسته می‌شود.\n\nاگر هنوز آن را نصب نکرده‌اید، روی Install.cmd دوبار کلیک کنید.",
+    "notProtected": "Fresco بدون اصلاح بسته شدن ناگهانی در حال اجرا است.",
+    "updateAvailable": "FrescoFix {latest} در دسترس است. نسخهٔ شما {current} است.\n\nمی‌خواهید اکنون به‌روزرسانی کنید؟ Fresco بسته و دوباره باز می‌شود، پس ابتدا کار خود را ذخیره کنید.\n\nاگر \"خیر\" را انتخاب کنید، {days} روز دیگر دوباره از شما پرسیده می‌شود.",
+    "updateInstalled": "FrescoFix {latest} نصب شد. برای استفاده از آن، Fresco را ببندید و دوباره باز کنید.",
+    "updateFailed": "به‌روزرسانی FrescoFix به نسخهٔ {latest} انجام نشد.",
+    "technicalDetail": "جزئیات فنی: {detail}",
+    "rightToLeft": true
+  },
+  "fi": {
+    "notAnApp": "FrescoFix {current} ei ole sovellus, joka sinun pitäisi avata. Asennuksen jälkeen se käynnistyy itsestään, kun Fresco avataan, ottaa korjauksen käyttöön ja sulkeutuu.\n\nJos et ole vielä asentanut sitä, kaksoisnapsauta Install.cmd-tiedostoa.",
+    "notProtected": "Fresco on käynnissä ilman kaatumisten korjausta.",
+    "updateAvailable": "FrescoFix {latest} on saatavilla. Sinulla on {current}.\n\nHaluatko päivittää nyt? Fresco suljetaan ja avataan uudelleen, joten tallenna työsi ensin.\n\nJos valitset \"Ei\", sinulta kysytään uudelleen {days} päivän kuluttua.",
+    "updateInstalled": "FrescoFix {latest} on asennettu. Ota se käyttöön sulkemalla Fresco ja avaamalla se uudelleen.",
+    "updateFailed": "FrescoFixiä ei voitu päivittää versioon {latest}.",
+    "technicalDetail": "Tekniset tiedot: {detail}"
+  },
+  "fil": {
+    "notAnApp": "Ang FrescoFix {current} ay hindi app na kailangan mong buksan. Kapag na-install na, kusa itong nagsisimula kapag binuksan ang Fresco, inilalapat ang pag-aayos, at nagsasara.\n\nKung hindi mo pa ito na-install, i-double click ang Install.cmd.",
+    "notProtected": "Tumatakbo ang Fresco nang walang pag-aayos para sa pag-crash.",
+    "updateAvailable": "Available na ang FrescoFix {latest}. Ang bersyon mo ay {current}.\n\nGusto mo bang mag-update ngayon? Magsasara at muling magbubukas ang Fresco, kaya i-save muna ang iyong gawa.\n\nKung pipiliin mo ang \"Hindi\", tatanungin ka ulit pagkalipas ng {days} araw.",
+    "updateInstalled": "Naka-install na ang FrescoFix {latest}. Isara ang Fresco at buksan itong muli para magamit ito.",
+    "updateFailed": "Hindi ma-update ang FrescoFix sa {latest}.",
+    "technicalDetail": "Teknikal na detalye: {detail}"
+  },
+  "fr": {
+    "notAnApp": "FrescoFix {current} n'est pas une application à ouvrir. Une fois installé, il démarre tout seul à l'ouverture de Fresco, applique le correctif et se ferme.\n\nSi vous ne l'avez pas encore installé, double-cliquez sur Install.cmd.",
+    "notProtected": "Fresco fonctionne sans le correctif contre les fermetures inattendues.",
+    "updateAvailable": "FrescoFix {latest} est disponible. Vous avez la version {current}.\n\nVoulez-vous le mettre à jour maintenant ? Fresco va se fermer et se rouvrir : enregistrez d'abord votre travail.\n\nSi vous choisissez \"Non\", la question vous sera reposée dans {days} jours.",
+    "updateInstalled": "FrescoFix {latest} est installé. Fermez Fresco et rouvrez-le pour l'utiliser.",
+    "updateFailed": "Impossible de mettre à jour FrescoFix vers la version {latest}.",
+    "technicalDetail": "Détail technique : {detail}"
+  },
+  "gl": {
+    "notAnApp": "FrescoFix {current} non é unha aplicación que teñas que abrir. Unha vez instalado, iníciase só cando se abre Fresco, aplica a corrección e péchase.\n\nSe aínda non o instalaches, fai dobre clic en Install.cmd.",
+    "notProtected": "Fresco estase executando sen a corrección dos peches inesperados.",
+    "updateAvailable": "FrescoFix {latest} está dispoñible. Tes a versión {current}.\n\nQueres actualizar agora? Fresco pecharase e volverase abrir, así que garda antes o teu traballo.\n\nSe elixes \"Non\", volveráseche preguntar dentro de {days} días.",
+    "updateInstalled": "FrescoFix {latest} está instalado. Pecha Fresco e volve abrilo para usalo.",
+    "updateFailed": "Non se puido actualizar FrescoFix á versión {latest}.",
+    "technicalDetail": "Detalle técnico: {detail}"
+  },
+  "he": {
+    "notAnApp": "אין צורך לפתוח את FrescoFix {current} בעצמך. לאחר ההתקנה הוא מופעל לבד כש-Fresco נפתח, מחיל את התיקון ונסגר.\n\nאם עדיין לא התקנת אותו, יש ללחוץ לחיצה כפולה על Install.cmd.",
+    "notProtected": "Fresco פועל ללא התיקון לקריסות.",
+    "updateAvailable": "FrescoFix {latest} זמין. הגרסה המותקנת היא {current}.\n\nלעדכן עכשיו? Fresco ייסגר וייפתח מחדש, לכן כדאי לשמור קודם את העבודה.\n\nבחירה ב-\"לא\" תציג את השאלה שוב בעוד {days} ימים.",
+    "updateInstalled": "FrescoFix {latest} הותקן. כדי להשתמש בו, יש לסגור את Fresco ולפתוח אותו מחדש.",
+    "updateFailed": "לא ניתן היה לעדכן את FrescoFix לגרסה {latest}.",
+    "technicalDetail": "פרטים טכניים: {detail}",
+    "rightToLeft": true
+  },
+  "hi": {
+    "notAnApp": "FrescoFix {current} ऐसा ऐप नहीं है जिसे आपको खोलना हो। इंस्टॉल होने के बाद, यह Fresco खुलने पर अपने आप शुरू होता है, सुधार लागू करता है और बंद हो जाता है।\n\nअगर आपने इसे अभी तक इंस्टॉल नहीं किया है, तो Install.cmd पर डबल-क्लिक करें।",
+    "notProtected": "Fresco क्रैश के सुधार के बिना चल रहा है।",
+    "updateAvailable": "FrescoFix {latest} उपलब्ध है। आपके पास {current} है।\n\nक्या आप अभी अपडेट करना चाहते हैं? Fresco बंद होकर फिर से खुलेगा, इसलिए पहले अपना काम सहेज लें।\n\nअगर आप \"नहीं\" चुनते हैं, तो आपसे {days} दिन बाद फिर पूछा जाएगा।",
+    "updateInstalled": "FrescoFix {latest} इंस्टॉल हो गया है। इसका उपयोग करने के लिए Fresco को बंद करके फिर से खोलें।",
+    "updateFailed": "FrescoFix को {latest} पर अपडेट नहीं किया जा सका।",
+    "technicalDetail": "तकनीकी विवरण: {detail}"
+  },
+  "hr": {
+    "notAnApp": "FrescoFix {current} nije aplikacija koju trebate otvarati. Nakon instalacije pokreće se sam kad se otvori Fresco, primjenjuje popravak i zatvara se.\n\nAko ga još niste instalirali, dvokliknite Install.cmd.",
+    "notProtected": "Fresco radi bez popravka za rušenje.",
+    "updateAvailable": "Dostupan je FrescoFix {latest}. Imate verziju {current}.\n\nŽelite li ažurirati sada? Fresco će se zatvoriti i ponovno otvoriti, stoga prvo spremite svoj rad.\n\nAko odaberete \"Ne\", pitanje će se ponoviti za {days} dana.",
+    "updateInstalled": "FrescoFix {latest} je instaliran. Zatvorite Fresco i ponovno ga otvorite da biste ga koristili.",
+    "updateFailed": "FrescoFix nije moguće ažurirati na verziju {latest}.",
+    "technicalDetail": "Tehnički detalji: {detail}"
+  },
+  "hu": {
+    "notAnApp": "A FrescoFix {current} nem olyan alkalmazás, amelyet meg kell nyitni. Telepítés után magától elindul, amikor a Fresco megnyílik, alkalmazza a javítást, majd bezárul.\n\nHa még nem telepítette, kattintson duplán az Install.cmd fájlra.",
+    "notProtected": "A Fresco az összeomlások javítása nélkül fut.",
+    "updateAvailable": "Elérhető a FrescoFix {latest}. Az Ön verziója: {current}.\n\nSzeretné most frissíteni? A Fresco bezárul, majd újra megnyílik, ezért előbb mentse a munkáját.\n\nHa a \"Nem\" lehetőséget választja, {days} nap múlva újra megkérdezzük.",
+    "updateInstalled": "A FrescoFix {latest} telepítve van. A használatához zárja be, majd nyissa meg újra a Frescót.",
+    "updateFailed": "A FrescoFix nem frissíthető a következő verzióra: {latest}.",
+    "technicalDetail": "Technikai részletek: {detail}"
+  },
+  "id": {
+    "notAnApp": "FrescoFix {current} bukan aplikasi yang perlu Anda buka. Setelah diinstal, aplikasi ini berjalan sendiri saat Fresco dibuka, menerapkan perbaikan, lalu menutup.\n\nJika Anda belum menginstalnya, klik dua kali Install.cmd.",
+    "notProtected": "Fresco berjalan tanpa perbaikan untuk masalah tertutup tiba-tiba.",
+    "updateAvailable": "FrescoFix {latest} tersedia. Versi Anda adalah {current}.\n\nIngin memperbarui sekarang? Fresco akan ditutup dan dibuka kembali, jadi simpan pekerjaan Anda terlebih dahulu.\n\nJika Anda memilih \"Tidak\", Anda akan ditanya lagi dalam {days} hari.",
+    "updateInstalled": "FrescoFix {latest} sudah diinstal. Tutup Fresco dan buka kembali untuk menggunakannya.",
+    "updateFailed": "FrescoFix tidak dapat diperbarui ke versi {latest}.",
+    "technicalDetail": "Detail teknis: {detail}"
+  },
+  "it": {
+    "notAnApp": "FrescoFix {current} non è un'app da aprire. Una volta installato, si avvia da solo quando si apre Fresco, applica la correzione e si chiude.\n\nSe non l'hai ancora installato, fai doppio clic su Install.cmd.",
+    "notProtected": "Fresco è in esecuzione senza la correzione per le chiusure impreviste.",
+    "updateAvailable": "FrescoFix {latest} è disponibile. Hai la versione {current}.\n\nVuoi aggiornare ora? Fresco si chiuderà e si riaprirà, quindi salva prima il tuo lavoro.\n\nSe scegli \"No\", ti verrà chiesto di nuovo tra {days} giorni.",
+    "updateInstalled": "FrescoFix {latest} è installato. Chiudi Fresco e riaprilo per usarlo.",
+    "updateFailed": "Impossibile aggiornare FrescoFix alla versione {latest}.",
+    "technicalDetail": "Dettagli tecnici: {detail}"
+  },
+  "ja": {
+    "notAnApp": "FrescoFix {current} は、ご自分で開くアプリではありません。インストールすると、Fresco を開いたときに自動的に起動し、修正を適用して終了します。\n\nまだインストールしていない場合は、Install.cmd をダブルクリックしてください。",
+    "notProtected": "Fresco は、強制終了を防ぐ修正が適用されないまま実行されています。",
+    "updateAvailable": "FrescoFix {latest} を利用できます。現在のバージョンは {current} です。\n\n今すぐ更新しますか? Fresco はいったん終了して再び開くので、先に作業内容を保存してください。\n\n\"いいえ\" を選ぶと、{days} 日後にもう一度確認します。",
+    "updateInstalled": "FrescoFix {latest} をインストールしました。使用するには、Fresco を閉じてもう一度開いてください。",
+    "updateFailed": "FrescoFix をバージョン {latest} に更新できませんでした。",
+    "technicalDetail": "技術的な詳細: {detail}"
+  },
+  "ko": {
+    "notAnApp": "FrescoFix {current}은(는) 직접 여는 앱이 아닙니다. 설치하면 Fresco가 열릴 때 자동으로 시작되어 수정 사항을 적용하고 종료됩니다.\n\n아직 설치하지 않았다면 Install.cmd를 두 번 클릭하세요.",
+    "notProtected": "Fresco가 비정상 종료 수정 없이 실행되고 있습니다.",
+    "updateAvailable": "FrescoFix {latest}을(를) 사용할 수 있습니다. 현재 버전은 {current}입니다.\n\n지금 업데이트하시겠습니까? Fresco가 닫혔다가 다시 열리므로 먼저 작업을 저장하세요.\n\n\"아니요\"를 선택하면 {days}일 후에 다시 묻습니다.",
+    "updateInstalled": "FrescoFix {latest}이(가) 설치되었습니다. 사용하려면 Fresco를 닫았다가 다시 여세요.",
+    "updateFailed": "FrescoFix를 {latest} 버전으로 업데이트하지 못했습니다.",
+    "technicalDetail": "기술 정보: {detail}"
+  },
+  "lt": {
+    "notAnApp": "FrescoFix {current} nėra programa, kurią reikia atidaryti. Įdiegta ji pasileidžia pati, kai atidaroma Fresco, pritaiko pataisą ir užsidaro.\n\nJei dar jos neįdiegėte, dukart spustelėkite Install.cmd.",
+    "notProtected": "Fresco veikia be strigčių pataisos.",
+    "updateAvailable": "Galima įdiegti FrescoFix {latest}. Jūs turite {current}.\n\nAr norite atnaujinti dabar? Fresco bus uždaryta ir vėl atidaryta, todėl pirmiausia išsaugokite savo darbą.\n\nJei pasirinksite \"Ne\", būsite paklausti dar kartą po {days} dienų.",
+    "updateInstalled": "FrescoFix {latest} įdiegta. Kad galėtumėte ją naudoti, uždarykite Fresco ir vėl atidarykite.",
+    "updateFailed": "Nepavyko atnaujinti FrescoFix į {latest} versiją.",
+    "technicalDetail": "Techninė informacija: {detail}"
+  },
+  "lv": {
+    "notAnApp": "FrescoFix {current} nav lietotne, kas jums jāatver. Pēc instalēšanas tā pati startējas, kad tiek atvērta Fresco, lieto labojumu un aizveras.\n\nJa vēl neesat to instalējis, veiciet dubultklikšķi uz Install.cmd.",
+    "notProtected": "Fresco darbojas bez avāriju labojuma.",
+    "updateAvailable": "Ir pieejama FrescoFix {latest}. Jums ir {current}.\n\nVai vēlaties atjaunināt tūlīt? Fresco tiks aizvērta un atkal atvērta, tāpēc vispirms saglabājiet savu darbu.\n\nJa izvēlēsieties \"Nē\", jums tiks jautāts vēlreiz pēc {days} dienām.",
+    "updateInstalled": "FrescoFix {latest} ir instalēta. Lai to izmantotu, aizveriet Fresco un atveriet to vēlreiz.",
+    "updateFailed": "FrescoFix neizdevās atjaunināt uz versiju {latest}.",
+    "technicalDetail": "Tehniskā informācija: {detail}"
+  },
+  "ms": {
+    "notAnApp": "FrescoFix {current} bukan aplikasi yang perlu anda buka. Selepas dipasang, ia bermula sendiri apabila Fresco dibuka, menggunakan pembetulan dan kemudian ditutup.\n\nJika anda belum memasangnya, klik dua kali Install.cmd.",
+    "notProtected": "Fresco sedang berjalan tanpa pembetulan untuk ranap.",
+    "updateAvailable": "FrescoFix {latest} tersedia. Versi anda ialah {current}.\n\nAdakah anda mahu mengemas kini sekarang? Fresco akan ditutup dan dibuka semula, jadi simpan kerja anda dahulu.\n\nJika anda memilih \"Tidak\", anda akan ditanya semula dalam {days} hari.",
+    "updateInstalled": "FrescoFix {latest} telah dipasang. Tutup Fresco dan buka semula untuk menggunakannya.",
+    "updateFailed": "FrescoFix tidak dapat dikemas kini kepada {latest}.",
+    "technicalDetail": "Butiran teknikal: {detail}"
+  },
+  "nl": {
+    "notAnApp": "FrescoFix {current} is geen app die je hoeft te openen. Na de installatie start het vanzelf wanneer Fresco wordt geopend, past het de oplossing toe en sluit het af.\n\nAls je het nog niet hebt geïnstalleerd, dubbelklik je op Install.cmd.",
+    "notProtected": "Fresco wordt uitgevoerd zonder de oplossing voor de crashes.",
+    "updateAvailable": "FrescoFix {latest} is beschikbaar. Je hebt {current}.\n\nWil je nu bijwerken? Fresco wordt gesloten en opnieuw geopend, dus sla eerst je werk op.\n\nAls je \"Nee\" kiest, wordt het over {days} dagen opnieuw gevraagd.",
+    "updateInstalled": "FrescoFix {latest} is geïnstalleerd. Sluit Fresco en open het opnieuw om het te gebruiken.",
+    "updateFailed": "FrescoFix kan niet worden bijgewerkt naar {latest}.",
+    "technicalDetail": "Technische details: {detail}"
+  },
+  "no": {
+    "notAnApp": "FrescoFix {current} er ikke en app du skal åpne. Når den er installert, starter den av seg selv når Fresco åpnes, tar i bruk rettelsen og lukkes.\n\nHvis du ikke har installert den ennå, dobbeltklikker du på Install.cmd.",
+    "notProtected": "Fresco kjører uten rettelsen mot krasj.",
+    "updateAvailable": "FrescoFix {latest} er tilgjengelig. Du har {current}.\n\nVil du oppdatere nå? Fresco lukkes og åpnes igjen, så lagre arbeidet ditt først.\n\nHvis du velger \"Nei\", blir du spurt igjen om {days} dager.",
+    "updateInstalled": "FrescoFix {latest} er installert. Lukk Fresco og åpne det igjen for å bruke den.",
+    "updateFailed": "FrescoFix kunne ikke oppdateres til {latest}.",
+    "technicalDetail": "Tekniske detaljer: {detail}"
+  },
+  "pl": {
+    "notAnApp": "FrescoFix {current} to nie aplikacja, którą trzeba otwierać. Po zainstalowaniu uruchamia się sam, gdy otwierasz Fresco, stosuje poprawkę i się zamyka.\n\nJeśli jeszcze go nie zainstalowano, kliknij dwukrotnie plik Install.cmd.",
+    "notProtected": "Fresco działa bez poprawki zapobiegającej awariom.",
+    "updateAvailable": "Dostępny jest FrescoFix {latest}. Masz wersję {current}.\n\nCzy chcesz zaktualizować teraz? Fresco zostanie zamknięte i otwarte ponownie, więc najpierw zapisz swoją pracę.\n\nJeśli wybierzesz \"Nie\", pytanie pojawi się ponownie za {days} dni.",
+    "updateInstalled": "FrescoFix {latest} jest zainstalowany. Zamknij Fresco i otwórz je ponownie, aby go użyć.",
+    "updateFailed": "Nie można zaktualizować FrescoFix do wersji {latest}.",
+    "technicalDetail": "Szczegóły techniczne: {detail}"
+  },
+  "pt": {
+    "notAnApp": "O FrescoFix {current} não é um aplicativo que você precise abrir. Depois de instalado, ele inicia sozinho quando o Fresco é aberto, aplica a correção e fecha.\n\nSe você ainda não o instalou, clique duas vezes em Install.cmd.",
+    "notProtected": "O Fresco está em execução sem a correção dos fechamentos inesperados.",
+    "updateAvailable": "O FrescoFix {latest} está disponível. Você tem a versão {current}.\n\nDeseja atualizar agora? O Fresco será fechado e aberto novamente, então salve seu trabalho antes.\n\nSe você escolher \"Não\", a pergunta será feita novamente em {days} dias.",
+    "updateInstalled": "O FrescoFix {latest} está instalado. Feche o Fresco e abra-o novamente para usá-lo.",
+    "updateFailed": "Não foi possível atualizar o FrescoFix para a versão {latest}.",
+    "technicalDetail": "Detalhe técnico: {detail}"
+  },
+  "pt-PT": {
+    "notAnApp": "O FrescoFix {current} não é uma aplicação que tenha de abrir. Depois de instalado, inicia sozinho quando o Fresco é aberto, aplica a correção e fecha.\n\nSe ainda não o instalou, faça duplo clique em Install.cmd.",
+    "notProtected": "O Fresco está a ser executado sem a correção dos encerramentos inesperados.",
+    "updateAvailable": "O FrescoFix {latest} está disponível. Tem a versão {current}.\n\nPretende atualizar agora? O Fresco será fechado e aberto novamente, por isso guarde primeiro o seu trabalho.\n\nSe escolher \"Não\", a pergunta será feita novamente dentro de {days} dias.",
+    "updateInstalled": "O FrescoFix {latest} está instalado. Feche o Fresco e volte a abri-lo para o utilizar.",
+    "updateFailed": "Não foi possível atualizar o FrescoFix para a versão {latest}.",
+    "technicalDetail": "Detalhe técnico: {detail}"
+  },
+  "ro": {
+    "notAnApp": "FrescoFix {current} nu este o aplicație pe care trebuie să o deschideți. După instalare, pornește singur când se deschide Fresco, aplică remedierea și se închide.\n\nDacă nu l-ați instalat încă, faceți dublu clic pe Install.cmd.",
+    "notProtected": "Fresco rulează fără remedierea pentru închiderile neașteptate.",
+    "updateAvailable": "FrescoFix {latest} este disponibil. Aveți versiunea {current}.\n\nDoriți să actualizați acum? Fresco se va închide și se va deschide din nou, așa că salvați-vă mai întâi munca.\n\nDacă alegeți \"Nu\", veți fi întrebat din nou peste {days} zile.",
+    "updateInstalled": "FrescoFix {latest} este instalat. Închideți Fresco și deschideți-l din nou pentru a-l utiliza.",
+    "updateFailed": "FrescoFix nu a putut fi actualizat la versiunea {latest}.",
+    "technicalDetail": "Detalii tehnice: {detail}"
+  },
+  "ru": {
+    "notAnApp": "FrescoFix {current} не нужно открывать вручную. После установки он сам запускается при открытии Fresco, применяет исправление и закрывается.\n\nЕсли вы ещё не установили его, дважды щёлкните Install.cmd.",
+    "notProtected": "Fresco работает без исправления, предотвращающего сбои.",
+    "updateAvailable": "Доступна версия FrescoFix {latest}. У вас установлена {current}.\n\nОбновить сейчас? Fresco закроется и откроется снова, поэтому сначала сохраните свою работу.\n\nЕсли выбрать \"Нет\", вопрос появится снова через {days} дней.",
+    "updateInstalled": "FrescoFix {latest} установлен. Чтобы использовать его, закройте Fresco и откройте снова.",
+    "updateFailed": "Не удалось обновить FrescoFix до версии {latest}.",
+    "technicalDetail": "Технические сведения: {detail}"
+  },
+  "sk": {
+    "notAnApp": "FrescoFix {current} nie je aplikácia, ktorú by ste museli otvárať. Po inštalácii sa sám spustí pri otvorení aplikácie Fresco, použije opravu a ukončí sa.\n\nAk ste ho ešte nenainštalovali, dvakrát kliknite na Install.cmd.",
+    "notProtected": "Fresco je spustené bez opravy zlyhaní.",
+    "updateAvailable": "K dispozícii je FrescoFix {latest}. Máte verziu {current}.\n\nChcete ho teraz aktualizovať? Fresco sa zavrie a znova otvorí, preto si najskôr uložte prácu.\n\nAk vyberiete \"Nie\", otázka sa zobrazí znova o {days} dní.",
+    "updateInstalled": "FrescoFix {latest} je nainštalovaný. Ak ho chcete použiť, zavrite Fresco a znova ho otvorte.",
+    "updateFailed": "FrescoFix sa nepodarilo aktualizovať na verziu {latest}.",
+    "technicalDetail": "Technické podrobnosti: {detail}"
+  },
+  "sl": {
+    "notAnApp": "FrescoFix {current} ni program, ki bi ga morali odpreti. Po namestitvi se zažene sam, ko se odpre Fresco, uporabi popravek in se zapre.\n\nČe ga še niste namestili, dvokliknite Install.cmd.",
+    "notProtected": "Fresco se izvaja brez popravka za sesutja.",
+    "updateAvailable": "Na voljo je FrescoFix {latest}. Imate različico {current}.\n\nAli želite posodobiti zdaj? Fresco se bo zaprl in znova odprl, zato najprej shranite svoje delo.\n\nČe izberete \"Ne\", boste znova vprašani čez {days} dni.",
+    "updateInstalled": "FrescoFix {latest} je nameščen. Če ga želite uporabiti, zaprite Fresco in ga znova odprite.",
+    "updateFailed": "Programa FrescoFix ni bilo mogoče posodobiti na različico {latest}.",
+    "technicalDetail": "Tehnične podrobnosti: {detail}"
+  },
+  "sr-Latn": {
+    "notAnApp": "FrescoFix {current} nije aplikacija koju treba da otvarate. Kada se instalira, sam se pokreće kada se otvori Fresco, primenjuje ispravku i zatvara se.\n\nAko ga još niste instalirali, kliknite dvaput na Install.cmd.",
+    "notProtected": "Fresco radi bez ispravke za neočekivano zatvaranje.",
+    "updateAvailable": "Dostupan je FrescoFix {latest}. Imate verziju {current}.\n\nŽelite li da ažurirate sada? Fresco će se zatvoriti i ponovo otvoriti, zato prvo sačuvajte svoj rad.\n\nAko izaberete \"Ne\", pitanje će se ponoviti za {days} dana.",
+    "updateInstalled": "FrescoFix {latest} je instaliran. Zatvorite Fresco i ponovo ga otvorite da biste ga koristili.",
+    "updateFailed": "Nije moguće ažurirati FrescoFix na verziju {latest}.",
+    "technicalDetail": "Tehnički detalji: {detail}"
+  },
+  "sv": {
+    "notAnApp": "FrescoFix {current} är inte en app som du behöver öppna. När den är installerad startar den av sig själv när Fresco öppnas, tillämpar korrigeringen och stängs.\n\nOm du inte har installerat den än dubbelklickar du på Install.cmd.",
+    "notProtected": "Fresco körs utan korrigeringen mot krascher.",
+    "updateAvailable": "FrescoFix {latest} är tillgänglig. Du har {current}.\n\nVill du uppdatera nu? Fresco stängs och öppnas igen, så spara ditt arbete först.\n\nOm du väljer \"Nej\" får du frågan igen om {days} dagar.",
+    "updateInstalled": "FrescoFix {latest} är installerad. Stäng Fresco och öppna det igen för att använda den.",
+    "updateFailed": "FrescoFix kunde inte uppdateras till {latest}.",
+    "technicalDetail": "Teknisk information: {detail}"
+  },
+  "th": {
+    "notAnApp": "FrescoFix {current} ไม่ใช่แอปที่คุณต้องเปิดเอง เมื่อติดตั้งแล้ว โปรแกรมจะเริ่มทำงานเองเมื่อเปิด Fresco ใช้การแก้ไข แล้วปิดตัวลง\n\nหากยังไม่ได้ติดตั้ง ให้ดับเบิลคลิก Install.cmd",
+    "notProtected": "Fresco กำลังทำงานโดยไม่มีการแก้ไขปัญหาโปรแกรมปิดเอง",
+    "updateAvailable": "FrescoFix {latest} พร้อมให้ใช้งานแล้ว คุณมีเวอร์ชัน {current}\n\nต้องการอัปเดตตอนนี้หรือไม่ Fresco จะปิดแล้วเปิดใหม่ โปรดบันทึกงานของคุณก่อน\n\nหากเลือก \"ไม่ใช่\" ระบบจะถามอีกครั้งใน {days} วัน",
+    "updateInstalled": "ติดตั้ง FrescoFix {latest} แล้ว ปิด Fresco แล้วเปิดใหม่เพื่อใช้งาน",
+    "updateFailed": "ไม่สามารถอัปเดต FrescoFix เป็นเวอร์ชัน {latest} ได้",
+    "technicalDetail": "รายละเอียดทางเทคนิค: {detail}"
+  },
+  "tr": {
+    "notAnApp": "FrescoFix {current} sizin açmanız gereken bir uygulama değildir. Yüklendikten sonra Fresco açıldığında kendiliğinden başlar, düzeltmeyi uygular ve kapanır.\n\nHenüz yüklemediyseniz Install.cmd dosyasına çift tıklayın.",
+    "notProtected": "Fresco, çökme düzeltmesi olmadan çalışıyor.",
+    "updateAvailable": "FrescoFix {latest} kullanılabilir. Sizdeki sürüm: {current}.\n\nŞimdi güncellemek istiyor musunuz? Fresco kapanıp yeniden açılacak, bu nedenle önce çalışmanızı kaydedin.\n\n\"Hayır\" seçeneğini belirlerseniz {days} gün sonra yeniden sorulacaktır.",
+    "updateInstalled": "FrescoFix {latest} yüklendi. Kullanmak için Fresco'yu kapatıp yeniden açın.",
+    "updateFailed": "FrescoFix {latest} sürümüne güncellenemedi.",
+    "technicalDetail": "Teknik ayrıntı: {detail}"
+  },
+  "uk": {
+    "notAnApp": "FrescoFix {current} не потрібно відкривати вручну. Після встановлення він сам запускається під час відкриття Fresco, застосовує виправлення й закривається.\n\nЯкщо ви ще не встановили його, двічі клацніть Install.cmd.",
+    "notProtected": "Fresco працює без виправлення, що запобігає збоям.",
+    "updateAvailable": "Доступна версія FrescoFix {latest}. У вас установлено {current}.\n\nОновити зараз? Fresco закриється й відкриється знову, тому спочатку збережіть свою роботу.\n\nЯкщо вибрати \"Ні\", запитання з'явиться знову через {days} днів.",
+    "updateInstalled": "FrescoFix {latest} установлено. Щоб використовувати його, закрийте Fresco і відкрийте знову.",
+    "updateFailed": "Не вдалося оновити FrescoFix до версії {latest}.",
+    "technicalDetail": "Технічні відомості: {detail}"
+  },
+  "ur": {
+    "notAnApp": "FrescoFix {current} ایسی ایپ نہیں ہے جسے آپ کو کھولنا پڑے۔ انسٹال ہونے کے بعد، یہ Fresco کھلنے پر خود بخود شروع ہوتی ہے، درستی لاگو کرتی ہے اور بند ہو جاتی ہے۔\n\nاگر آپ نے اسے ابھی تک انسٹال نہیں کیا تو Install.cmd پر ڈبل کلک کریں۔",
+    "notProtected": "Fresco کریش کی درستی کے بغیر چل رہا ہے۔",
+    "updateAvailable": "FrescoFix {latest} دستیاب ہے۔ آپ کے پاس {current} ہے۔\n\nکیا آپ ابھی اپ ڈیٹ کرنا چاہتے ہیں؟ Fresco بند ہو کر دوبارہ کھلے گا، اس لیے پہلے اپنا کام محفوظ کر لیں۔\n\nاگر آپ \"نہیں\" منتخب کرتے ہیں تو {days} دن بعد آپ سے دوبارہ پوچھا جائے گا۔",
+    "updateInstalled": "FrescoFix {latest} انسٹال ہو گیا ہے۔ اسے استعمال کرنے کے لیے Fresco بند کر کے دوبارہ کھولیں۔",
+    "updateFailed": "FrescoFix کو {latest} پر اپ ڈیٹ نہیں کیا جا سکا۔",
+    "technicalDetail": "تکنیکی تفصیل: {detail}",
+    "rightToLeft": true
+  },
+  "vi": {
+    "notAnApp": "FrescoFix {current} không phải là ứng dụng mà bạn cần mở. Sau khi cài đặt, ứng dụng tự khởi động khi Fresco mở, áp dụng bản sửa lỗi rồi đóng lại.\n\nNếu bạn chưa cài đặt, hãy nhấp đúp vào Install.cmd.",
+    "notProtected": "Fresco đang chạy mà không có bản sửa lỗi bị đóng đột ngột.",
+    "updateAvailable": "Đã có FrescoFix {latest}. Bạn đang dùng phiên bản {current}.\n\nBạn có muốn cập nhật ngay không? Fresco sẽ đóng rồi mở lại, vì vậy hãy lưu công việc của bạn trước.\n\nNếu chọn \"Không\", bạn sẽ được hỏi lại sau {days} ngày.",
+    "updateInstalled": "Đã cài đặt FrescoFix {latest}. Hãy đóng Fresco rồi mở lại để sử dụng.",
+    "updateFailed": "Không thể cập nhật FrescoFix lên phiên bản {latest}.",
+    "technicalDetail": "Chi tiết kỹ thuật: {detail}"
+  },
+  "zh-CN": {
+    "notAnApp": "FrescoFix {current} 不是需要您手动打开的应用。安装后，它会在 Fresco 打开时自动启动，应用修复，然后关闭。\n\n如果尚未安装，请双击 Install.cmd。",
+    "notProtected": "Fresco 正在运行，但未应用崩溃修复。",
+    "updateAvailable": "FrescoFix {latest} 已可用。您当前的版本是 {current}。\n\n是否立即更新？Fresco 将关闭并重新打开，请先保存您的工作。\n\n如果选择\"否\"，{days} 天后会再次询问。",
+    "updateInstalled": "FrescoFix {latest} 已安装。请关闭 Fresco 并重新打开以使用新版本。",
+    "updateFailed": "无法将 FrescoFix 更新到 {latest}。",
+    "technicalDetail": "技术详细信息：{detail}"
+  },
+  "zh-TW": {
+    "notAnApp": "FrescoFix {current} 不是需要您手動開啟的應用程式。安裝後，它會在 Fresco 開啟時自動啟動，套用修正，然後關閉。\n\n如果尚未安裝，請按兩下 Install.cmd。",
+    "notProtected": "Fresco 正在執行，但未套用當機修正。",
+    "updateAvailable": "FrescoFix {latest} 已可供使用。您目前的版本是 {current}。\n\n要立即更新嗎？Fresco 將關閉並重新開啟，請先儲存您的工作。\n\n如果選擇\"否\"，{days} 天後會再次詢問。",
+    "updateInstalled": "FrescoFix {latest} 已安裝。請關閉 Fresco 並重新開啟以使用新版本。",
+    "updateFailed": "無法將 FrescoFix 更新至 {latest}。",
+    "technicalDetail": "技術詳細資料：{detail}"
+  }
+}

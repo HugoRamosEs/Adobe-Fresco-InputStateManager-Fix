@@ -20,6 +20,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="Localization\messages.json" LogicalName="messages.json" />
+  </ItemGroup>
+
+  <ItemGroup>
     <InternalsVisibleTo Include="Adobe.Fresco.Fix.Test" />
   </ItemGroup>
 

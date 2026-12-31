@@ -1,5 +1,6 @@
 using Adobe.Fresco.Fix.Diagnostics;
 using Adobe.Fresco.Fix.Interop;
+using Adobe.Fresco.Fix.Localization;
 
 namespace Adobe.Fresco.Fix.Commands;
 
@@ -14,11 +15,7 @@ internal static class InfoCommand
     /// <returns><see cref="ExitCode.Success"/>.</returns>
     internal static int Run()
     {
-        MessageDialog.ShowInformation($"""
-            FrescoFix {ProductInfo.Version} is not an app that you open. Once installed, it starts by itself when Fresco opens, applies the fix and closes.
-
-            If you have not installed it yet, double-click Install.cmd.
-            """);
+        MessageDialog.ShowInformation(Messages.NotAnApp(ProductInfo.Version));
         return ExitCode.Success;
     }
 }

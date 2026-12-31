@@ -30,6 +30,10 @@ internal static partial class Kernel32
 
     private const string Library = "kernel32.dll";
 
+    // MUI_LANGUAGE_NAME | MUI_MERGE_SYSTEM_FALLBACK | MUI_MERGE_USER_FALLBACK.
+    private const uint LanguageNamesWithFallback = 0x38;
+    private const int LanguageListLength = 1024;
+
     [LibraryImport(Library, SetLastError = true)]
     internal static partial SafeProcessHandle OpenProcess(
         ProcessAccessRights desiredAccess, [MarshalAs(UnmanagedType.Bool)] bool inheritHandle, int processId);
@@ -57,6 +61,23 @@ internal static partial class Kernel32
 
     [LibraryImport(Library)]
     internal static partial uint GetCurrentThreadId();
+
+    /// <summary>
+    /// Gets the display languages of Windows, from the preferred one to the last alternative.
+    /// </summary>
+    /// <returns>Names such as "es-MX", "es", "en-US" and "en".</returns>
+    internal static string[] GetDisplayLanguages()
+    {
+        char[] names = new char[LanguageListLength];
+        uint length = LanguageListLength;
+        return GetThreadPreferredUILanguages(LanguageNamesWithFallback, out _, names, ref length)
+            ? new string(names).Split('\0', StringSplitOptions.RemoveEmptyEntries)
+            : [];
+    }
+
+    [LibraryImport(Library, StringMarshalling = StringMarshalling.Utf16)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool GetThreadPreferredUILanguages(uint flags, out uint count, Span<char> names, ref uint length);
 
     [LibraryImport(Library, EntryPoint = "QueryFullProcessImageNameW", StringMarshalling = StringMarshalling.Utf16, SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]

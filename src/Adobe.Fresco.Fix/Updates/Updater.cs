@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using Adobe.Fresco.Fix.Diagnostics;
 using Adobe.Fresco.Fix.Interop;
+using Adobe.Fresco.Fix.Localization;
 
 namespace Adobe.Fresco.Fix.Updates;
 
@@ -41,13 +42,13 @@ internal static class Updater
             FileLog.Default.Write($"Updated from {ProductInfo.Version} to {update.Version}.");
             if (!fresco.HasExited && !FrescoApp.Restart(fresco))
             {
-                MessageDialog.ShowInformation($"FrescoFix {update.Version} is installed. Close Fresco and open it again to use it.");
+                MessageDialog.ShowInformation(Messages.UpdateInstalled(update.Version));
             }
         }
         catch (Exception exception) when (IsExpectedFailure(exception))
         {
             FileLog.Default.Write($"The update to {update.Version} failed. {exception.Message}");
-            MessageDialog.ShowWarning($"FrescoFix could not be updated to {update.Version}.\n\n{exception.Message}");
+            MessageDialog.ShowWarning(Messages.UpdateFailed(update.Version, exception.Message));
         }
     }
 
@@ -69,13 +70,7 @@ internal static class Updater
                 return null;
             }
 
-            if (MessageDialog.Confirm($"""
-                FrescoFix {update.Version} is available. You have {ProductInfo.Version}.
-
-                Do you want to update now? Fresco will close and open again, so save your work first.
-
-                If you choose No, you will be asked again in {UpdateReminder.Days} days.
-                """))
+            if (MessageDialog.Confirm(Messages.UpdateAvailable(update.Version, ProductInfo.Version, UpdateReminder.Days)))
             {
                 return update;
             }

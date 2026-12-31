@@ -1,5 +1,4 @@
 using System.ComponentModel;
-using System.Text.Json;
 using Adobe.Fresco.Fix.Diagnostics;
 using Adobe.Fresco.Fix.Interop;
 
@@ -93,7 +92,6 @@ internal static class Updater
     }
 
     private static bool IsExpectedFailure(Exception exception) =>
-        exception is HttpRequestException or OperationCanceledException or JsonException or IOException
-            or InvalidDataException or UnauthorizedAccessException or Win32Exception or ArgumentException
-            or InvalidOperationException;
+        exception is HttpRequestException or OperationCanceledException or IOException or InvalidDataException
+            or UnauthorizedAccessException or Win32Exception or ArgumentException or InvalidOperationException;
 }

@@ -2,6 +2,11 @@
 
 Each version published in [Releases](../../releases) shows its section of this file.
 
+## 1.1.2
+
+- Updates: FrescoFix finds new versions even if other people on the same internet connection use GitHub a lot.
+- Messages: they show the FrescoFix icon in the title bar and the taskbar.
+
 ## 1.1.1
 
 - Log: each line shows the version of FrescoFix that wrote it.

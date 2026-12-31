@@ -1,5 +1,6 @@
 using System.Net;
 using System.Security.Cryptography;
+using System.Text;
 using Adobe.Fresco.Fix.Updates;
 
 namespace Adobe.Fresco.Fix.Test;
@@ -7,41 +8,26 @@ namespace Adobe.Fresco.Fix.Test;
 [TestClass]
 public sealed class GitHubReleasesTests
 {
-    private const string Archive = """
-        { "name": "FrescoFix-1.2.0-win-x64.zip", "browser_download_url": "https://example.com/fix.zip", "digest": "sha256:ABCD" }
-        """;
+    private const string Releases = "https://github.com/HugoRamosEs/Adobe-Fresco-InputStateManager-Fix/releases";
 
     private static readonly Version s_current = new(1, 1, 0);
+    private static readonly AppUpdate s_update = new(new Version(1, 2, 0), new Uri($"{Releases}/download/v1.2.0/FrescoFix-1.2.0-win-x64.zip"));
+    private static readonly byte[] s_archive = [1, 2, 3];
 
     [TestMethod]
-    public async Task FindNewer_NewerRelease_ReturnsItsArchive()
-    {
-        AppUpdate? update = await FindNewerAsync("v1.2.0", $$"""{ "name": "notes.txt", "browser_download_url": "https://example.com/notes" }, {{Archive}}""");
-
-        Assert.AreEqual(new AppUpdate(new Version(1, 2, 0), new Uri("https://example.com/fix.zip"), "ABCD"), update);
-    }
+    public async Task FindNewer_NewerRelease_ReturnsItsArchive() => Assert.AreEqual(s_update, await FindNewerAsync("/tag/v1.2.0"));
 
     [TestMethod]
-    [DataRow("v1.1.0", Archive, DisplayName = "Same version")]
-    [DataRow("v1.0.9", Archive, DisplayName = "Older version")]
-    [DataRow("nightly", Archive, DisplayName = "Tag without a version")]
-    [DataRow("v1.2.0", "", DisplayName = "Without files")]
-    [DataRow("v1.2.0", """{ "name": "FrescoFix-1.2.0-win-x64.zip", "browser_download_url": "https://example.com/fix.zip" }""", DisplayName = "Without hash")]
-    public async Task FindNewer_NothingToInstall_ReturnsNull(string tag, string assets) =>
-        Assert.IsNull(await FindNewerAsync(tag, assets));
-
-    [TestMethod]
-    public async Task FindNewer_NothingPublished_ReturnsNull()
-    {
-        using HttpClient http = CreateClient(HttpStatusCode.NotFound, []);
-
-        Assert.IsNull(await new GitHubReleases(http).FindNewerAsync(s_current));
-    }
+    [DataRow("/tag/v1.1.0", DisplayName = "Same version")]
+    [DataRow("/tag/v1.0.9", DisplayName = "Older version")]
+    [DataRow("/tag/nightly", DisplayName = "Tag without a version")]
+    [DataRow("", DisplayName = "Nothing published")]
+    public async Task FindNewer_NothingToInstall_ReturnsNull(string latest) => Assert.IsNull(await FindNewerAsync(latest));
 
     [TestMethod]
     public async Task FindNewer_RequestRejected_Throws()
     {
-        using HttpClient http = CreateClient(HttpStatusCode.Forbidden, []);
+        using HttpClient http = new(new StubHandler(_ => new HttpResponseMessage(HttpStatusCode.TooManyRequests)));
 
         _ = await Assert.ThrowsExactlyAsync<HttpRequestException>(() => new GitHubReleases(http).FindNewerAsync(s_current));
     }
@@ -49,41 +35,42 @@ public sealed class GitHubReleasesTests
     [TestMethod]
     public async Task Download_ExpectedHash_ReturnsContents()
     {
-        byte[] contents = [1, 2, 3];
-        using HttpClient http = CreateClient(HttpStatusCode.OK, contents);
-        AppUpdate update = CreateUpdate(Convert.ToHexString(SHA256.HashData(contents)).ToLowerInvariant());
+        string hash = Convert.ToHexString(SHA256.HashData(s_archive)).ToLowerInvariant();
 
-        Assert.AreSequenceEqual(contents, await new GitHubReleases(http).DownloadAsync(update));
+        Assert.AreSequenceEqual(s_archive, await DownloadAsync($"{hash}  FrescoFix-1.2.0-win-x64.zip\r\n"));
     }
 
     [TestMethod]
-    public async Task Download_DifferentHash_Throws()
-    {
-        using HttpClient http = CreateClient(HttpStatusCode.OK, [1, 2, 3]);
-        AppUpdate update = CreateUpdate(Convert.ToHexString(SHA256.HashData([4])));
+    [DataRow("0000  FrescoFix-1.2.0-win-x64.zip", DisplayName = "Different hash")]
+    [DataRow("", DisplayName = "Empty file")]
+    public async Task Download_UnexpectedHash_Throws(string published) =>
+        _ = await Assert.ThrowsExactlyAsync<InvalidDataException>(() => DownloadAsync(published));
 
-        _ = await Assert.ThrowsExactlyAsync<InvalidDataException>(() => new GitHubReleases(http).DownloadAsync(update));
-    }
-
-    private static async Task<AppUpdate?> FindNewerAsync(string tag, string assets)
+    private static async Task<AppUpdate?> FindNewerAsync(string latest)
     {
-        using HttpClient http = CreateClient(HttpStatusCode.OK, """{ "tag_name": "$TAG", "assets": [$ASSETS] }"""
-            .Replace("$TAG", tag, StringComparison.Ordinal)
-            .Replace("$ASSETS", assets, StringComparison.Ordinal)
-            .Select(character => (byte)character).ToArray());
+        // HttpClient reports the last address after following the redirections.
+        using HttpClient http = new(new StubHandler(request => request.RequestUri!.AbsoluteUri == $"{Releases}/latest"
+            ? new HttpResponseMessage { RequestMessage = new HttpRequestMessage(HttpMethod.Head, Releases + latest) }
+            : new HttpResponseMessage(HttpStatusCode.NotFound)));
         return await new GitHubReleases(http).FindNewerAsync(s_current);
     }
 
-    private static AppUpdate CreateUpdate(string hash) => new(new Version(1, 2, 0), new Uri("https://example.com/fix.zip"), hash);
-
-    private static HttpClient CreateClient(HttpStatusCode status, byte[] contents) => new(new StubHandler(status, contents));
+    private static async Task<byte[]> DownloadAsync(string published)
+    {
+        using HttpClient http = new(new StubHandler(request => new HttpResponseMessage
+        {
+            Content = new ByteArrayContent(
+                request.RequestUri!.AbsoluteUri == $"{s_update.Archive}.sha256" ? Encoding.ASCII.GetBytes(published) : s_archive),
+        }));
+        return await new GitHubReleases(http).DownloadAsync(s_update);
+    }
 
     /// <summary>
     /// Answers every request without using the network.
     /// </summary>
-    private sealed class StubHandler(HttpStatusCode status, byte[] contents) : HttpMessageHandler
+    private sealed class StubHandler(Func<HttpRequestMessage, HttpResponseMessage> respond) : HttpMessageHandler
     {
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
-            Task.FromResult(new HttpResponseMessage(status) { Content = new ByteArrayContent(contents) });
+            Task.FromResult(respond(request));
     }
 }

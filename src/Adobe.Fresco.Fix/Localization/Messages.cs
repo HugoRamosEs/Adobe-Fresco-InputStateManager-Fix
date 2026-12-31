@@ -39,6 +39,13 @@ internal static class Messages
         Fill(s_texts.UpdateAvailable, ("{latest}", latest), ("{current}", current), ("{days}", days));
 
     /// <summary>
+    /// Tells that a new version is being installed.
+    /// </summary>
+    /// <param name="latest">Version to install.</param>
+    /// <returns>The message.</returns>
+    internal static string Updating(Version latest) => Fill(s_texts.Updating, ("{latest}", latest));
+
+    /// <summary>
     /// Asks the user to restart Fresco to finish an update.
     /// </summary>
     /// <param name="latest">Installed version.</param>

@@ -70,7 +70,7 @@ internal static class ProtectCommand
         catch (Exception exception) when (InputModulePatcher.IsExpectedFailure(exception))
         {
             FileLog.Default.Write($"PID {process.Id}: NOT PROTECTED. {exception.Message}");
-            MessageDialog.ShowWarning(Messages.NotProtected(exception.Message));
+            MessageDialog.ShowWarning(process, Messages.NotProtected(exception.Message));
             return ExitCode.NotProtected;
         }
     }

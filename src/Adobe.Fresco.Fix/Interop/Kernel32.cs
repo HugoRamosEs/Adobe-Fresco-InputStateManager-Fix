@@ -59,9 +59,6 @@ internal static partial class Kernel32
     [LibraryImport(Library)]
     internal static partial uint WaitForSingleObject(SafeProcessHandle handle, uint milliseconds);
 
-    [LibraryImport(Library)]
-    internal static partial uint GetCurrentThreadId();
-
     /// <summary>
     /// Gets the display languages of Windows, from the preferred one to the last alternative.
     /// </summary>

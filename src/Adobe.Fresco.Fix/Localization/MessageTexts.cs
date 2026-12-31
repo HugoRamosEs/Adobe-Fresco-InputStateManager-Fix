@@ -10,6 +10,7 @@ namespace Adobe.Fresco.Fix.Localization;
 /// <param name="NotAnApp">Explains that FrescoFix is not an application to open.</param>
 /// <param name="NotProtected">Warns that the fix could not be applied.</param>
 /// <param name="UpdateAvailable">Asks whether to install a new version.</param>
+/// <param name="Updating">Tells that the new version is being installed.</param>
 /// <param name="UpdateInstalled">Asks the user to restart Fresco to finish an update.</param>
 /// <param name="UpdateFailed">Warns that a new version could not be installed.</param>
 /// <param name="TechnicalDetail">Introduces the reason of a failure.</param>
@@ -18,6 +19,7 @@ internal sealed partial record MessageTexts(
     string NotAnApp,
     string NotProtected,
     string UpdateAvailable,
+    string Updating,
     string UpdateInstalled,
     string UpdateFailed,
     string TechnicalDetail,

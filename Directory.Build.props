@@ -17,8 +17,8 @@
   <PropertyGroup Label="Product">
     <Version>1.1.1</Version>
     <Product>FrescoFix</Product>
-    <Authors>FrescoFix contributors</Authors>
-    <Copyright>Copyright (c) 2026 FrescoFix contributors</Copyright>
+    <Authors>Hugo Ramos Montesinos</Authors>
+    <Copyright>Copyright (c) 2026 Hugo Ramos Montesinos</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
   </PropertyGroup>
 

@@ -69,6 +69,6 @@ Fresco can also open a helper process that ends at once. Task Scheduler then sho
 
   A memory dump of another simulated crash placed it at `Microsoft.InputStateManager.dll+0xA00D`, the same offset.
 - FrescoFix 1.1.0 was tested in Fresco 5.7.1 on the same laptop. Windows started it when Fresco opened, it applied the fix and closed. Fresco stayed open during 60 strokes and 60 touch gestures at the same time.
-- The update from 1.1.0 to 1.1.2 was tested in Fresco 5.7.1 on the same laptop.
+- The update from 1.1.0 to 1.1.2 was tested in Fresco 5.7.1 on the same laptop. So were the messages of version 1.3.0, which block Fresco until the user answers.
 
 These tests do not measure long-term stability or pen accuracy.

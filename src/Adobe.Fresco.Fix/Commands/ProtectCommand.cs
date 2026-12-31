@@ -2,13 +2,13 @@ using System.ComponentModel;
 using System.Diagnostics;
 using Adobe.Fresco.Fix.Diagnostics;
 using Adobe.Fresco.Fix.Interop;
-using Adobe.Fresco.Fix.Monitoring;
 using Adobe.Fresco.Fix.Patching;
+using Adobe.Fresco.Fix.Updates;
 
 namespace Adobe.Fresco.Fix.Commands;
 
 /// <summary>
-/// Implements <c>--protect</c>: patches one Fresco instance and exits.
+/// Implements <c>--protect</c>: patches one Fresco instance, offers updates and exits.
 /// </summary>
 internal static class ProtectCommand
 {
@@ -22,37 +22,53 @@ internal static class ProtectCommand
     private static readonly TimeSpan s_moduleLoadTimeout = TimeSpan.FromMinutes(1);
 
     /// <summary>
-    /// Waits for the input module to load, patches it and records the result.
+    /// Protects the process first, and only then looks for a new version of FrescoFix.
     /// </summary>
     /// <param name="processId">Identifier of the Fresco process.</param>
     /// <returns>An <see cref="ExitCode"/> value.</returns>
-    internal static int Run(int processId)
+    internal static async Task<int> RunAsync(int processId)
     {
-        using RunningProcess? process = RunningProcess.TryOpen(processId, FrescoMonitor.ExecutableName);
+        using RunningProcess? process = RunningProcess.TryOpen(processId, FrescoApp.ExecutableName);
         if (process is null)
         {
             return ExitCode.NotRunning;
         }
 
+        int exitCode = Protect(process);
+        if (!process.HasExited)
+        {
+            await Updater.OfferAsync(process);
+        }
+
+        return exitCode;
+    }
+
+    /// <summary>
+    /// Patches the process and records the result.
+    /// </summary>
+    /// <param name="process">Process to protect.</param>
+    /// <returns>An <see cref="ExitCode"/> value.</returns>
+    private static int Protect(RunningProcess process)
+    {
         try
         {
-            PatchReport? report = Protect(process);
+            PatchReport? report = WaitAndApply(process);
             if (report is not null)
             {
-                FileLog.Default.Write($"PID {processId}: {report}");
+                FileLog.Default.Write($"PID {process.Id}: {report}");
                 return ExitCode.Success;
             }
 
             if (!process.HasExited)
             {
-                FileLog.Default.Write($"PID {processId}: this version of Fresco does not load {InputModulePatcher.ModuleName}.");
+                FileLog.Default.Write($"PID {process.Id}: this version of Fresco does not load {InputModulePatcher.ModuleName}.");
             }
 
             return ExitCode.NotRunning;
         }
         catch (Exception exception) when (InputModulePatcher.IsExpectedFailure(exception))
         {
-            FileLog.Default.Write($"PID {processId}: NOT PROTECTED. {exception.Message}");
+            FileLog.Default.Write($"PID {process.Id}: NOT PROTECTED. {exception.Message}");
             MessageDialog.ShowWarning($"Fresco is running without the crash fix.\n\n{exception.Message}");
             return ExitCode.NotProtected;
         }
@@ -63,7 +79,7 @@ internal static class ProtectCommand
     /// </summary>
     /// <param name="process">Process to protect.</param>
     /// <returns>The report, or <see langword="null"/> if there was nothing to patch.</returns>
-    private static PatchReport? Protect(RunningProcess process)
+    private static PatchReport? WaitAndApply(RunningProcess process)
     {
         long start = Stopwatch.GetTimestamp();
         while (!process.HasExited && Stopwatch.GetElapsedTime(start) < s_moduleLoadTimeout)

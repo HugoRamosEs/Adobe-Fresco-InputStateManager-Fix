@@ -23,6 +23,11 @@ internal static partial class Kernel32
     /// </summary>
     internal const uint WaitObject0 = 0;
 
+    /// <summary>
+    /// ERROR_SUCCESS: the function succeeded.
+    /// </summary>
+    internal const int ErrorSuccess = 0;
+
     private const string Library = "kernel32.dll";
 
     [LibraryImport(Library, SetLastError = true)]
@@ -48,19 +53,15 @@ internal static partial class Kernel32
     internal static partial bool AttachConsole(uint processId);
 
     [LibraryImport(Library)]
-    internal static partial nint GetCurrentProcess();
-
-    [LibraryImport(Library)]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    internal static partial bool SetProcessWorkingSetSize(nint process, nint minimum, nint maximum);
-
-    [LibraryImport(Library)]
     internal static partial uint WaitForSingleObject(SafeProcessHandle handle, uint milliseconds);
 
     [LibraryImport(Library, EntryPoint = "QueryFullProcessImageNameW", StringMarshalling = StringMarshalling.Utf16, SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
     internal static partial bool QueryFullProcessImageName(
         SafeProcessHandle process, uint flags, Span<char> path, ref uint length);
+
+    [LibraryImport(Library, StringMarshalling = StringMarshalling.Utf16)]
+    internal static partial int GetApplicationUserModelId(SafeProcessHandle process, ref uint length, Span<char> applicationId);
 
     [LibraryImport(Library, EntryPoint = "K32EnumProcesses", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]

@@ -13,8 +13,7 @@ internal sealed class FileLog(string path)
     /// <summary>
     /// Gets the log of the current user.
     /// </summary>
-    internal static FileLog Default { get; } = new(
-        Environment.ExpandEnvironmentVariables(@"%LOCALAPPDATA%\FrescoFix\FrescoFix.log"));
+    internal static FileLog Default { get; } = new(System.IO.Path.Combine(ProductInfo.DataDirectory, "FrescoFix.log"));
 
     /// <summary>
     /// Gets the full path of the log file.

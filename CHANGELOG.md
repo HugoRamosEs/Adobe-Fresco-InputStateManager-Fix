@@ -2,6 +2,15 @@
 
 Each version published in [Releases](../../releases) shows its section of this file.
 
+## 1.1.0
+
+- Background: nothing runs while Fresco is closed. Windows starts FrescoFix when Fresco opens, and it closes after applying the fix.
+- Updates: when there is a new version, FrescoFix offers to install it and opens Fresco again.
+- FrescoFix.exe: it has its own icon, and opening it by hand only shows a notice.
+- Messages: they always appear on top of Fresco.
+- Compatibility: the fix is now tested in Fresco 5.7.1 with a real pen and touch screen.
+- From 1.0.0: run `Install.cmd` of this version once. FrescoFix will offer the next ones.
+
 ## 1.0.0
 
 - Crash fix: prevents the `0xc0000409` error in `Microsoft.InputStateManager.dll` that closes Adobe Fresco when a pen and fingers touch the screen together.

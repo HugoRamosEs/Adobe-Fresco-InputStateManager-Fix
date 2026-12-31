@@ -1,5 +1,4 @@
 using Adobe.Fresco.Fix.Interop;
-using Adobe.Fresco.Fix.Monitoring;
 using Adobe.Fresco.Fix.Patching;
 
 namespace Adobe.Fresco.Fix.Commands;
@@ -10,6 +9,11 @@ namespace Adobe.Fresco.Fix.Commands;
 internal static class StatusCommand
 {
     /// <summary>
+    /// Command-line option that selects this command.
+    /// </summary>
+    internal const string Option = "--status";
+
+    /// <summary>
     /// Inspects every running Fresco instance without modifying it.
     /// </summary>
     /// <returns>An <see cref="ExitCode"/> value describing the overall state.</returns>
@@ -17,7 +21,7 @@ internal static class StatusCommand
     {
         ConsoleWindow.AttachToParent();
 
-        List<RunningProcess> processes = RunningProcess.FindAll(FrescoMonitor.ExecutableName);
+        List<RunningProcess> processes = RunningProcess.FindAll(FrescoApp.ExecutableName);
         if (processes.Count == 0)
         {
             Console.WriteLine("Fresco is not running.");

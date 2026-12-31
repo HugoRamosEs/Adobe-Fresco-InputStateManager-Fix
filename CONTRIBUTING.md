@@ -23,8 +23,8 @@ The first run downloads about 160 MB of official SDK packages from NuGet.
 | Path | Contents |
 | --- | --- |
 | `src/Adobe.Fresco.Fix/Commands` | Command-line entry points |
-| `src/Adobe.Fresco.Fix/Monitoring` | Detects when Fresco starts |
 | `src/Adobe.Fresco.Fix/Patching` | Locates and disables the fatal checks |
+| `src/Adobe.Fresco.Fix/Updates` | Looks for new versions and installs them |
 | `src/Adobe.Fresco.Fix/Interop` | Windows API declarations and wrappers |
 | `src/Adobe.Fresco.Fix/Diagnostics` | Log and version information |
 | `tests` | Automated tests and the process they patch |

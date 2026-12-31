@@ -9,6 +9,10 @@ TestResults/
 *.dmp
 *.log
 
+# Temporary folders
+.tmp/
+.temp/
+
 # IDEs
 .idea/
 .vs/

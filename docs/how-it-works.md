@@ -31,12 +31,21 @@ Position, pressure and tilt come from a different call, so strokes are not affec
 
 ## When it runs
 
-1. FrescoFix starts at sign-in and asks Windows to notify it when the foreground window changes. It does not poll.
-2. When the new window belongs to `Fresco.exe`, it starts a second, short-lived process: `FrescoFix.exe --protect <PID>`.
-3. The second process waits for the library to load, locates the checks, suspends Fresco for an instant, writes the change and verifies it. Then it exits.
-4. The change disappears when Fresco closes, so every start is patched again.
+1. Fresco is a packaged app. Each time that one opens, Windows writes event 201 to the `Microsoft-Windows-AppModel-Runtime/Admin` log, with the process identifier and the name of the executable.
+2. `Install.ps1` creates a scheduled task for the current user that reacts to that event only when the executable is `Fresco.exe`. The task runs `FrescoFix.exe --protect <PID>`.
+3. FrescoFix waits for the library to load, locates the checks, suspends Fresco for an instant, writes the change and verifies it.
+4. It looks for a new version and exits.
+5. The change disappears when Fresco closes, so every start is patched again.
 
-The resident process never loads the library image and returns its unused memory to Windows before it sleeps. Task Manager shows about 0.3 MB.
+Nothing runs while Fresco is closed. Opening `FrescoFix.exe` by hand only shows a notice.
+
+## Updates
+
+1. FrescoFix asks the GitHub API for the latest release of this repository. If it is newer, it asks the user. After a No, it does not ask about that version again for 7 days.
+2. It downloads the archive and compares its SHA-256 hash with the one that GitHub publishes.
+3. It runs the new executable once with `--status`, in case antivirus or Smart App Control blocks it.
+4. It replaces the installed executable. If any step fails, the current version stays in place.
+5. It closes Fresco as its close button does, so that Fresco can save, and opens it again. The new version applies the fix.
 
 ## Safety checks
 
@@ -48,4 +57,15 @@ The resident process never loads the library image and returns its unused memory
 ## Validation
 
 - Automated tests run against the official Microsoft binaries, downloaded from NuGet.
-- The crash was reproduced with a WinUI 3 app that uses the same library version as Fresco 5.5.5, with simulated pen and touch input. It crashed at the same offset as Fresco (`0xa00d`) without FrescoFix, and kept running with it.
+- The crash was reproduced with a WinUI 3 app that uses the same library version as Fresco 5.5.5 and 5.7.1, with simulated pen and touch input. It crashed at the same offset as Fresco (`0xa00d`) without FrescoFix, and kept running with it.
+- FrescoFix 1.0.0 was tested in Fresco 5.7.1.1466 on a Windows 11 laptop with a pen and touch screen:
+
+  | Test | Without FrescoFix | With FrescoFix |
+  | --- | --- | --- |
+  | Drawing with a real pen while zooming with two fingers | Closed with `0xC0000409` | Stayed open |
+  | Simulated input, up to 100 strokes and 100 gestures, two sessions each | Closed in both sessions | Completed both sessions |
+
+  A memory dump of another simulated crash placed it at `Microsoft.InputStateManager.dll+0xA00D`, the same offset.
+- The start by scheduled task and the updates of version 1.1.0 were tested with Paint, which is also a packaged app.
+
+These tests do not measure long-term stability or pen accuracy.

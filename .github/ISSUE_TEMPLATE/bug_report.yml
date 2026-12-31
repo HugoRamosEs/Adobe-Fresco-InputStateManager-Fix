@@ -33,5 +33,5 @@ body:
     id: event
     attributes:
       label: Event Viewer entry
-      description: Windows Logs > Application, source "Application Error". Remove personal data.
+      description: Windows Logs > Application, source "Application Error", or Windows Logs > System, source "Application Popup". Remove personal data.
       render: text

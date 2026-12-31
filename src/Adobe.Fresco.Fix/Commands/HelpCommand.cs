@@ -18,10 +18,10 @@ internal static class HelpCommand
         Console.WriteLine($"""
             FrescoFix {ProductInfo.Version}
 
-              FrescoFix.exe                  Stay resident and protect Fresco whenever it starts.
               FrescoFix.exe --status         Report whether running Fresco instances are protected.
-              FrescoFix.exe --protect <PID>  Protect one Fresco process and exit.
+              FrescoFix.exe --protect <PID>  Protect one Fresco process, look for updates and exit.
 
+            Windows runs --protect by itself when Fresco opens.
             Log file: {FileLog.Default.Path}
             """);
         return ExitCode.InvalidArguments;
